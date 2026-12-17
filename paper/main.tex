@@ -1,0 +1,1902 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Author (Lluis Eriksson) /Title (Primitive k-full sums in imaginary quadratic rings of class number two)}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\N}{\mathrm N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\dl}{\partial\log}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\Cal}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\hyp}{\textup{(S)}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Ainf}{A_{\mathrm{inf}}}
+\newcommand{\link}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]} user {/Subtype /Link /A << /Type /Action /S /URI /URI (#1) >>}#2\pdfendlink}
+\title{Primitive \(k\)-full sums in imaginary quadratic\\rings of class number two}
+\author{Lluis Eriksson}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let three nonzero algebraic integers sum to zero. Suppose their
+principal ideals are pairwise comaximal and each positive prime ideal
+order is at least five. For discriminants
+\(-15,-20,-24,-40,-52\) we exclude such triples through maximum
+modulus \(2^{42}\), unconditionally. We include a separate calculation
+through \(2^{37}\) at \(-35\). All six rings have class number two.
+An ideal product with odd class parity is kept during generation
+because a later factor can restore principality. A genus character
+checks the resulting counts independently.
+
+Assuming a spectral height inequality from the unrefereed preprint
+[E], we exclude every order at least six at every height. At five
+the conditional bounds leave finite intervals. A second comparison,
+charging only exact fifth orders at the good primes, excludes all
+triples containing a unit and gives a stronger size constraint in the
+five main fields. We give the local calculations, search algorithms
+and the scope of the accompanying Lean and integer certificates.
+\end{abstract}
+
+\section{Results and conventions}
+Put \(D=-d\), where our main list is
+\[
+  d=15,\ 20,\ 24,\ 40,\ 52 .
+\]
+We also treat \(d=35\) so as to cover the first five negative
+fundamental discriminants of class number two in order of magnitude.
+The ordering matters. The complete list through 52 in absolute value
+is \(15,20,24,35,40,51,52\), as checked below.
+Write \(K=\Q(\sqrt{-d})\), \(\OO=\OO_K\), and
+\[
+ t=d\bmod 2,\quad c=(d+t)/4,\quad
+ \theta=(t+\sqrt{-d})/2,\quad (a,b)=a+b\theta .
+\]
+Thus \(\theta^2=t\theta-c\). Throughout, \(k\) is an integer at least
+five. A triple consists of nonzero elements \(X,Y,Z\) of \(\OO\)
+with \(X+Y+Z=0\). It is primitive if \((X)+(Y)=\OO\).
+The sum relation then gives all three pairwise conditions.
+An element is \(k\)-full if its ideal has no prime ideal order in
+\(\{1,\ldots,k-1\}\). A triple must satisfy this condition entry by
+entry. We allow permutation and a common change of sign, retaining
+conjugation as a separate symmetry. Define
+\[
+  M=\max(|X|,|Y|,|Z|),\qquad H=\log M .
+\]
+Both complex embeddings give the same absolute values. Primitivity
+makes every finite projective maximum one. Thus \(H\) is the
+absolute logarithmic projective height. We use natural logarithms.
+
+\paragraph{Conditional input \hyp.}
+We assume the absolute spectral height inequality [E] and use its
+unrestricted-weight consequence [W-stability], Theorems 2.1 and 3.3
+of \cite{E}. Only the following specialization is used. Let \(E/\Q\)
+be finite Galois, \(P=[x]\in\mathbb P^1(E)\) a point, and at finitely
+many finite places \(v\mid p\) of \(E\) let \(\alpha_v\) be a rational
+flag line of height \(S_v\) carrying weight \(w_v\log p\ge0\). Put
+\(W=\sum_v n_vw_v\log p\). The mark \(P\) has mass \(R\), shared
+equally by its conjugates, and the line \(\alpha_v\) has mass
+\(n_vw_v\log p\). Then
+\begin{equation}\label{S}
+ \sum_v n_vD_v\log p-\tfrac12C^0\le\tfrac12(C_P+D_+)+
+ \begin{cases}
+  Rh(P)+\sum_v n_vw_v\max(S_v,-\tfrac12B_*)\log p, & \text{(a)}\\[2pt]
+  R\Delta_\alpha(P)-\tfrac12\eta B_*, & \text{(b)}
+ \end{cases}
+\end{equation}
+where (a) applies when no line has mass greater than \((R+W)/2\) or
+when \(P\) is not rational, and (b) applies when a rational line
+\(\alpha\ne P\) has mass \((R+W+\eta)/2\) with \(\eta>0\). Every term
+is an explicit real number. The profile constants \(R,B_*\), the
+quadratic forms \(C_P,D_+\) with the upper reflection sign, the scalar
+contact \(C^0\), the heights \(h,S_v\), the determinant contact
+\(\Delta_\alpha(P)\le h(P)+h(\alpha)\) and the pivot integrals \(D_v\),
+defined at rational shifts and extended by continuity, are written
+out in \eqref{Sdata1}, \eqref{Sdata2} and \eqref{Sdata3} of Section
+\ref{spectral}. That section also gives the dictionary to the
+notation of \cite{E}, and Appendix \ref{appE} quotes the exact
+statements of Theorems 2.1 and 3.3 of \cite{E} and of its pivot lemma
+and derives \hyp\ from them line by line. The finite search is independent of this
+hypothesis. We use the twelve-mark construction of \cite{B},
+the profile and pivot estimates of \cite{R,K,Q} and their
+real quadratic implementation in \cite{J}. We give the arguments
+here, including the arithmetic changes required by the class group.
+
+\begin{theorem}\label{classes}
+Let \(s_d=42\) in the main list and \(s_{35}=37\).
+There are no primitive \(k\)-full triples with \(M\le2^{s_d}\).
+At any height two or more unit entries are impossible.
+Under \hyp\ there are no primitive \(k\)-full triples at any height
+for \(k\ge6\). At \(k=5\), under \hyp, every such triple must satisfy
+\begin{equation}\label{remaining}
+ 2^{s_d}<M<\exp\Cal_d(5),\qquad
+ \min(|X|,|Y|,|Z|)>
+ \begin{cases}M^{1/3}&d\ne35,\\1&d=35.\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{caps}
+Assume \hyp. Then \(H<\Cal_d(k)\), the strictly decreasing
+comparison of \eqref{comparison}. Each pair \(h,b\) gives
+\(H<h,\ M<2^b\). The final columns give \(k\le N\) and
+\(H<C/(k-1)\) independently of enumeration.
+\[
+\setlength{\arraycolsep}{3.4pt}
+\begin{array}{c|rr|rr|rr|rr|rr}
+ &\multicolumn{2}{c|}{5}&\multicolumn{2}{c|}{6}&
+ \multicolumn{2}{c|}{7}&\multicolumn{2}{c|}{8}&N&C\\
+ d& h& b& h& b& h& b& h& b&&\\ \midrule
+15&40.17976&58&19.82279&29&19.05599&28&18.59069&27&50&855\\
+20&41.04209&60&19.05081&28&18.31387&27&17.86668&26&48&788\\
+24&42.41645&62&19.78305&29&19.01779&28&18.55341&27&50&853\\
+40&46.26710&67&21.57924&32&20.74449&30&20.23796&30&54&1005\\
+52&48.24483&70&22.41063&33&21.54372&32&21.01767&31&56&1083\\
+\midrule
+35&46.56678&68&22.80210&33&21.92005&32&21.38481&31&36&705\\
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem \ref{classes}]
+The integer search in Section \ref{search} gives the first assertion.
+Two units have either zero sum or sum \(\pm2\). The latter has
+positive orders at most two. Theorem \ref{caps} puts order six
+inside the searched range. Every higher order is also six-full.
+Section \ref{thin} proves the last assertion. In each row the least
+\(k\ge5\) for which \(\Cal_d(k)\le s_d\log2\) is six, by the
+two-sided rounding checks below. Emptiness of \eqref{remaining}
+is open even with the stated input.
+\end{proof}
+
+\section{Class groups and primitivity}\label{arithmetic}
+The trace and norm tests give \(\OO=\Z[\theta]\). Indeed, for a
+squarefree radicand \(-m\), integrality of \(u+v\sqrt{-m}\)
+requires \(2u\in\Z\) and \(4mv^2\in\Z\), hence \(2v\in\Z\).
+Reduction of \((2u)^2+m(2v)^2\) modulo four gives the indicated
+basis. We use unique prime ideal factorization in the ring of
+integers, multiplicativity of index norms, and the product formula.
+In these coordinates
+\begin{equation}\label{form}
+ \N(a,b)=a^2+tab+cb^2,\qquad
+ 4\N(a,b)=(2a+tb)^2+db^2 .
+\end{equation}
+The only units are \(\pm1\), and no norm two or three occurs.
+Write \(P_{p,r}=(p,\theta-r)\) for a root of \(f(T)=T^2-tT+c\)
+modulo \(p\). Evaluation gives the quotient \(\F_p\).
+Factoring \(\OO/p\OO=\F_p[T]/(f)\) gives the two primes at a split
+prime, the single prime with square \((p)\) at a double root, and the
+principal prime \((p)\) of norm \(p^2\) in the irreducible case.
+
+\begin{proposition}\label{class}
+In every row \(\mathrm{Cl}(\OO)\simeq\Z/2\Z\). In the table
+\(Q=P_{q,r}\) represents the nontrivial class, \(Q^2=(\delta)\).
+The last column lists every \(P_{p,u}\) at two and three as
+\((p,u;g)\), with \(QP_{p,u}=(g)\).
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{c|cc|c|c|l}
+ d&q&r&\delta&\text{other form}&(p,u;g)\\ \midrule
+ 15&2&0&\theta &[2,1,2] &(2,0;\theta),(2,1;2),(3,2;\theta-2)\\
+ 20&2&1&2 &[2,2,3] &(2,1;2),(3,1;\theta-1),(3,2;\theta+1)\\
+ 24&2&0&2 &[2,0,3] &(2,0;2),(3,0;\theta)\\
+ 40&2&0&2 &[2,0,5] &(2,0;2)\\
+ 52&2&1&2 &[2,2,7] &(2,1;2)\\ \midrule
+ 35&3&0&\theta &[3,1,3] &(3,0;\theta),(3,1;3)
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+A nonzero integral ideal \(I\) has plane covolume
+\(\sqrt d\,\N I/2\). If the area of a disc of radius \(R/2\)
+exceeds this, integration over a fundamental parallelogram gives
+two different points of the disc equal modulo \(I\). Their
+difference \(x\) has norm at most \(R^2\). Taking the limit
+using discreteness, the integral ideal \((x)I^{-1}\) represents
+the inverse class with norm at most \(2\sqrt d/\pi<4.6\).
+Thus the class group is generated by primes over two and three.
+The roots in the table are obtained by reduction. The inert
+primes make no contribution. The ideal \(Q\) cannot be principal
+by \eqref{form}. In each table entry \(\N g=qp\). For distinct
+prime ideals, reducing \(g\) at both roots shows \((g)\subseteq QP_{p,u}\),
+whence equality by the norms. For a ramified \(Q\) its square is
+\((2)\). In the other two cases \(r=0,\ c=q^2\) and
+\(\theta=\theta^2+q^2\in Q^2\). Hence every listed class is
+\([Q]^{-1}=[Q]\), proving the claim.
+\end{proof}
+
+As a check, the principal norm form is \([1,t,c]\).
+The other form is obtained by dividing the norm on \(Q\) by \(q\)
+and reducing. For the ordering assertion one may use the classical
+correspondence between ideal classes and primitive positive reduced
+forms of fundamental discriminant \(-d\). Here is the full small
+calculation. Take squarefree \(m\), \(d=m\) if \(m\equiv3\bmod4\)
+and \(d=4m\) otherwise. Loop over \(1\le a\le\sqrt{d/3}\),
+\(-a\le b\le a\), retain integral \(c'=(b^2+d)/(4a)\ge a\)
+with \(\gcd(a,b,c')=1\), and require \(b\ge0\) when
+\(|b|=a\) or \(a=c'\). For \(d\le52\) the counts group as follows.
+\[
+\begin{array}{c|l}
+1&3,4,7,8,11,19,43\\
+2&15,20,24,35,40,51,52\\
+3&23,31\\
+4&39\\
+5&47
+\end{array}
+\]
+The two forms at 51 are \([1,1,13]\) and \([3,3,5]\).
+The classification here does not concern that field.
+
+\subsection{The parity obstruction}
+For \(I=\prod P^{e_P}\) with positive displayed exponents, the
+criterion for \(I\) to be the ideal of a \(k\)-full element is
+\[
+   e_P\ge k\quad\text{for every displayed }P,\qquad
+   \sum_{[P]=[Q]}e_P\equiv0\pmod2 .
+\]
+Indeed the second test says exactly \([I]=1\). If \(I=(X)\)
+is given, this parity is automatic. In generation it must hold for
+each of the three ideals separately. For instance in discriminant
+\(-20\) the two nonprincipal primes \(Q\) and \(P_{3,1}\) give
+\(Q^5P_{3,1}^5=((\theta-1)^5)\), though neither fifth power has
+a generator. For another illustration in this ring, the prime
+\(Q\) is the common ideal divisor of \(2,1+\theta\).
+Their norms are four and six, so a common nonunit element would
+have norm two, which is impossible.
+
+There is also a character test requiring no ideal generators.
+Take the odd prime \(\ell=5,5,3,5,13,5\) in table order.
+Then \((q/\ell)=-1\) in Legendre notation. For \(\ell\nmid\N I\)
+the sign \((\N I/\ell)\) is positive on the principal class and
+negative on the other. In fact \eqref{form} makes any principal
+norm a square modulo \(\ell\), and \(IQ\) is principal in the
+second case. For the unique prime over \(\ell\) test directly
+whether \(\ell\) is represented by \eqref{form}. This gives a
+genus character detecting both classes, including a prescription
+for evaluating it on factors at the exceptional prime. Equivalently
+the group of squares in the class group is trivial.
+
+\subsection{A minor criterion}
+The elements \(q,\theta-r\) generating \(Q\) have no common
+nonunit divisor. A common divisor would generate a proper ideal
+containing the maximal ideal \(Q\), hence \(Q\) itself.
+Nevertheless these two elements fail the ideal test. Conversely
+a shared rational norm factor alone need not violate primitivity,
+since opposite split primes can divide different entries.
+
+For \(x=(a,b),y=(u,v)\) put
+\(L=av-bu,\ E=a(u+tv)+cbv\). The columns generating
+\((x)+(y)\) over \(\Z\) are
+\[
+ \begin{pmatrix}a&-cb&u&-cv\\ b&a+tb&v&u+tv\end{pmatrix}.
+\]
+Their minors are the norms and \(L,E,tL-E,cL\), so the index
+is \(\gcd(\N x,\N y,L,E)\) by integer elimination. For the
+index-one criterion directly, each minor belongs as an integer to
+the sum ideal by taking the corresponding linear combination of
+columns. Conversely any representation of one in the ideal gives
+one of \(\theta\) there. Expanding their determinant expresses one
+as an integer combination of the minors. This proves both directions.
+In particular the primality tests never require division by a
+generator of an individual nonprincipal ideal.
+
+\subsection{Height normalization}
+Change signs and order to write \(A=B+C\) with \(|A|=M\).
+Keep the triple integral and primitive throughout. Choose a finite
+Galois field \(E/\Q\) containing \(K\), all the marks below and the
+auxiliary roots. At \(v\mid p\), let \(n_v=[E_v:\Q_p]/[E:\Q]\)
+and \(\nu(p)=1\). Over \(\p\) of index \(e\) and residue degree
+\(f\) the weights sum to \(ef/2\) and \(\nu(A)=\ord_\p A/e\).
+Thus
+\begin{equation}\label{mass}
+ \sum_{p,v\mid p}n_v\nu(A)\log p
+ =\tfrac12\sum_\p\ord_\p A\log\N\p
+ =\tfrac12\log\N A=H .
+\end{equation}
+In particular two odd orders in the nontrivial class are counted
+at their full local values. There is no class correction to this
+identity. A general projective point over \(K\) need not admit
+comaximal integral coordinates. When a point is rational over
+\(\Q\), however, its primitive integer row is already comaximal
+over \(\OO\), by the integer B\'ezout identity. Any proportional
+integral row is an integral multiple by that same identity, and
+any comaximal one differs by a unit. The other marks below can
+be normalized locally, since the finite minima in the height
+retain their entire fractional ideal.
+
+\section{The two fibres}\label{means}
+Let \(\omega=\exp(2\pi\ii/3)\), \(\rho=\omega-\omega^2\),
+\(\rho^2=-3\), and set
+\[
+ L(U)=(1-U,\omega-\omega^2U),\qquad P_U=[L(U)] .
+\]
+Use every solution in the applicable row, with the same measured
+term at all places. The variable \(T_0\) below is a fourth root.
+\[
+\begin{array}{cclc}
+ &k&\text{equations}&n\\ \midrule
+ X&5&T_0^4=-B/C,\quad U^3=\ii(1+T_0)/(1-T_0)&12\\
+ Y&\ge6&U^6=-B/C&6
+\end{array}
+\]
+The maps have distinct marks since \(ABC\ne0\). For the same reason
+none is a flag \(P_\tau\), \(\tau^6=1\). At a prime of \(BC\) away
+from \(6D\) the sixth root has absolute valuation at least one
+from order six.
+At five the depth could be \(5/6\). Section \ref{thin}
+will use \(Y\) also at five, accounting for this loss explicitly.
+
+Measure a projective line by finite sup norms and the Euclidean
+norm after a determinant-one real change of coordinates at infinity.
+The Gram matrix on rows and the primitive flag representatives
+up to sign are
+\[
+ \frac2{\sqrt3}\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix},
+ \qquad
+ \begin{array}{cclc}
+ j&\tau^3&\text{rows}& S_j=h(P_\tau)\\ \midrule
+ 0&1&(0,1),(1,-1),(1,0)&\frac12\log2-\frac14\log3\\
+ 1&-1&(2,-1),(1,1),(1,-2)&\frac12\log2+\frac14\log3
+ \end{array}
+\]
+Here \(h\) sums logarithms of these norms with the local degree
+weights. The two constant rows spanning \(L(U)\) are orthogonal
+with common squared length \(\sqrt3\). For integral \(U\) at
+three put \(e(U)=\min(1/2,\nu(1-U))\), and set it to zero otherwise.
+Subtracting \(\omega^2\) times coordinate one from coordinate two
+gives the row minimum \(\min(0,\nu(U))+e(U)\).
+The determinant contact after removing both minima is
+\begin{equation}\label{contact}
+ \nu(U-\tau)-\min(0,\nu(U))+\nu(\rho)-e(U)-e(\tau).
+\end{equation}
+At positive contact this equals \(\nu(s_0)\) in the chart
+\([\alpha+s_0\beta]\) of the primitive flag with an integral
+unimodular complement.
+
+\begin{lemma}[Fibre means]\label{real}
+Write an overbar for the average over the entire fibre.
+Let \(\delta_v=e(U)\) except at two on \(X\), where
+\[
+ b_2=\min(\nu(1+T_0),\nu(1-T_0))-\min(0,\nu(T_0)),\qquad
+ \delta_v=b_2/3 .
+\]
+Then
+\begin{equation}\label{mean}
+ \av{h(P_U)}\le H/n+\tfrac14\log3+F_n-
+ \sum_{p,v\mid p}n_v\av{\delta_v}\log p,\qquad
+ F_{12}=.40076626,\quad F_6=.34657360 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(b=|B|/M,\ c_1=|C|/M\).
+On \(Y\) the finite minimum is \(-\nu(C)/6+e(U)\).
+After combining the \(C\) term by the product formula, the
+infinite contribution beyond \(H/6+(\log3)/4\) is
+\(\frac12\log(b^{1/3}+c_1^{1/3})\le\frac12\log2\).
+On \(X\) multiply the row by \(\mu\) with \(\mu^3=1-T_0\).
+The two cubic numerators have minimum valuation
+\(-\nu(C)/4+b_2\) at two and \(-\nu(C)/4\) elsewhere,
+since at most one term is divisible. The new row has minimum
+\(-\nu(C)/12+\delta_v\). By orthogonality the residual term at
+infinity is \(\frac12\log V\), where
+\[
+ V=c_1^{1/6}(|1+T_0|^{2/3}+|1-T_0|^{2/3}),\qquad
+ V^3=3(c_1|1-T_0^2|^2)^{1/3}V+2(\sqrt b+\sqrt{c_1}).
+\]
+The two arguments \(x=c_1|1\pm T_0^2|^2\) have sum
+\(2(b+c_1)\le4\) and product one. Each occurs six times at
+each embedding, regardless of Galois orbits. Bound the last
+summand of the cubic by four, increasing the positive root.
+For the resulting root \(Z^3=3x^{1/3}Z+4\), the derivative of
+\(\log Z\) with respect to \(\log x\) equals
+\((Z^3-4)/(3(2Z^3+4))\), increasing in \(Z\), hence in \(x\).
+Thus the mean is largest for the most separated logarithms,
+at \(x=2\pm\sqrt3\). Since \(1.73205<\sqrt3<1.732051\),
+the cube roots are below \(1.55114,.64470\), respectively.
+Substitution gives \(Z<2.50061,1.98681\), respectively.
+One quarter of the log of their product is below \(F_{12}\).
+\end{proof}
+
+\section{The spectral inequality used here}\label{spectral}
+Keep the mark fixed on the profile
+\[
+ a(z)={\bf1}_{[1,9/2)}(z)+{\bf1}_{[4/3,4)}(z),\quad
+ R=\int a(z)\frac{\dd z}{z^2}=\frac{23}{18},\quad
+ B_*=\int a(z)\frac{\dd z}{z}=\log(27/2).
+\]
+At a finite place choose a rational flag of height \(S_v\) and
+weight \(w_v\log p\), with \(w_v\ge0\) of finite support.
+Use valuation units with \(\nu(p)=1\), so the integral of
+the pivots is \(D_v\log p\) before the scalar subtraction.
+The definition of \(D_v\) is given in Section \ref{layers}.
+The local gains used below have finite support and satisfy
+\begin{equation}\label{gain}
+ Rg_v\le D_v-w_vS_v,\qquad Rg_v\le w_v B_*/2 .
+\end{equation}
+All flag heights used with positive weight are positive.
+
+\paragraph{The terms of \hyp.}
+We now define every symbol in \eqref{S}. The mark \(P=[x]\) is the
+same at every frequency of the profile. Let \(L_\infty\in
+\mathrm{SL}_2(\mathbb R)\) be the real change of coordinates of Section
+\ref{means}, with the displayed Gram matrix. For a nonzero row \(x\)
+over \(E\) and a primitive integral row \(\alpha\) put
+\begin{equation}\label{Sdata1}
+\begin{split}
+ h(x)&=\frac1{[E:\Q]}\sum_{\tau:E\hookrightarrow\C}
+   \log\|\tau(x)L_\infty\|_2-\sum_{p,v\mid p}n_v\min_i\nu(x_i)\log p,\\
+ \Delta_\alpha(P)&=\sum_{p,v\mid p}n_v\bigl(\nu(\det(\alpha,x))
+   -\min_i\nu(x_i)\bigr)\log p ,
+\end{split}
+\end{equation}
+with \(S_v=h(\alpha_v)\). Both are independent of the representative
+\(x\) by the product formula, and \(\Delta_\alpha(P)\le h(P)+h(\alpha)\)
+by the product formula and the determinant bound
+\(|\det(\alpha,\tau x)|\le\|\alpha L_\infty\|_2\|\tau(x)L_\infty\|_2\).
+The finite terms are
+\begin{equation}\label{Sdata2}
+ D_v=\int_1^p\sum_{i\ge0}p^{-i}\sum_{0\le j<a(p^iu)}m_{i,j}(u)
+     \frac{\dd u}{u^2},\qquad
+ C^0=\sum_p\log p\sum_{i\ge1}\int_0^\infty a(z)a(z/p^i)
+     \frac{\dd z}{z^2},
+\end{equation}
+where \(m_{i,j}(u)\) is the pivot of layer \(j\) at slot \(i\) over
+the base frequency \(u\), defined in Section \ref{layers}. Pivots are
+first defined when the shift \(uw_v/2\) is rational, and are extended
+to real shifts by the continuity statement of the pivot lemma of
+\cite{E}, Lemma 2.2, quoted in Appendix \ref{appE}. In reciprocal frequency \(s=1/z\) the profile is
+the sum of order \(w_I\) on three intervals \(I=[l_I,h_I]\) listed
+below. With \(F(x)=x\log x\), \(F(0)=0\), Euler's constant \(\gamma\)
+and \(\Gamma=\gamma+\log(2\pi)\), the archimedean forms are
+\begin{equation}\label{Sdata3}
+\begin{split}
+ C_P&=\frac12\sum_I w_I^2\bigl(F(h_I)-F(l_I)-F(h_I-l_I)
+      -(h_I-l_I)\Gamma\bigr)
+      -\frac12\sum_{I\ne J}^{\text{unordered}}w_Iw_J
+      \int_I\int_J\frac{\dd s\,\dd s'}{|s-s'|},\\
+ D_+&=\frac14\int_0^\infty\int_0^\infty
+      \frac{a(1/s)a(1/s')}{s+s'}\,\dd s\,\dd s' .
+\end{split}
+\end{equation}
+The pair term in \(C_P\) carries sign \(+1\) because the mark is
+constant. In \(D_+\) the reflection sign of \cite{E} is replaced by its
+upper value \(+1\) throughout, which \cite{E} permits since \(a\ge0\).
+Finally \(\mathcal A=C_P+D_+\).
+
+\paragraph{Dictionary to \cite{E}.}
+\cite{E} measures valuations by \(\nu_v(p)=\log p\), so its valuations,
+weights and pivot sums are ours multiplied by \(\log p\). With a
+constant mark \(\int a\,h(P)\,\dd R=Rh(P)\), and
+\(\sum_{v\mid p}n_v=1\) turns \(\sum_vn_vC_p^0(a)\) into \(C^0\).
+\[
+\setlength{\arraycolsep}{5pt}
+\begin{array}{ll}
+ \text{notation of \cite{E}}&\text{notation here}\\ \midrule
+ \nu_v,\ w_v,\ D_v^0&\nu\log p,\ w_v\log p,\ D_v\log p\\
+ \theta,\ \text{slot }s&\vartheta,\ \text{slot }i\\
+ h_L(\alpha_v),\ L&S_v,\ L_\infty\\
+ R(a),\ B(a),\ \Gamma_0&R=23/18,\ B_*=\log(27/2),\ \Gamma\\
+ \sum_vn_vG_v=\sum_vn_v(D_v^0-\tfrac12C_p^0(a))&
+   \sum_vn_vD_v\log p-\tfrac12C^0\\
+ C_P(a)\text{ with }\epsilon_{IJ}=1,\ D_P(a)\text{ with sign }+1&
+   C_P,\ D_+\\
+ \mathcal A_P(a)=C_P(a)+D_P(a)&\mathcal A=C_P+D_+\\
+ \text{excess }\varepsilon\text{ of Theorem 3.3}&\eta\\
+ \Delta_\alpha(P),\ C_p^0(a)&\Delta_\alpha(P),\ \text{summand of }C^0\\
+ \text{Theorem 2.1, stable data}&\eqref{S}\text{(a)}\\
+ \text{Theorem 3.3, first assertion}&\eqref{S}\text{(a), }P\text{ nonrational}\\
+ \text{Theorem 3.3, second assertion}&\eqref{S}\text{(b)}
+\end{array}
+\]
+In \cite{E} the letter \(\eta\) denotes the reflection sign, which we
+have fixed to \(+1\). Here \(\eta\) is twice the excess of the
+overweight line over half of the total mass \(R+W\). Appendix
+\ref{appE} quotes Theorems 2.1 and 3.3 of \cite{E} verbatim, together
+with the data they use, and checks each line of this dictionary.
+
+\begin{proposition}\label{spec}
+Under \hyp, for every mark of either fibre,
+\[
+ \sum_{p,v\mid p}n_v g_v\log p < h(P_U)-.33454
+\]
+when \(H\ge30\) on \(X\) or \(H\ge13\) on \(Y\).
+\end{proposition}
+\begin{proof}
+Apply \eqref{S} to \(P=P_U\) with the flags and weights of the local
+analysis, and write \(\mathcal G=\sum n_vD_v\log p-C^0/2\). We first
+show in all cases except an overweight rational mark that
+\begin{equation}\label{stable}
+ \mathcal G\le Rh(P)+\mathcal A/2+\sum n_vw_v S_v\log p .
+\end{equation}
+In case (a) this is \eqref{S}, since \(\max(S_v,-B_*/2)=S_v\) for the
+positive flag heights in use. In case (b) a rational line
+\(\alpha\ne P\) has mass \((R+W+\eta)/2\). No flag line is a mark,
+by Section \ref{means}, so this mass \(W_\alpha\) comes from flags
+alone and \(W_\alpha=R+(W-W_\alpha)+\eta>R\). Thus
+\[
+ \mathcal G\le R\Delta_\alpha(P)+\mathcal A/2-\eta B_*/2
+ \le Rh(P)+Rh(\alpha)+\mathcal A/2
+ \le Rh(P)+\mathcal A/2+\sum n_vw_vS_v\log p ,
+\]
+because the flags on \(\alpha\) contribute \(W_\alpha h(\alpha)\ge
+Rh(\alpha)\) and all other flag heights are positive. This proves
+\eqref{stable} in this case as well.
+
+Here is the complete evaluation of the upper forms in
+\eqref{stable}. In reciprocal frequency use intervals
+\((l,h,w)=(2/9,1/4,1),(1/4,3/4,2),(3/4,1,1)\), where \(w\)
+now denotes the order. Set \(F(x)=x\log x\), \(F(0)=0\),
+\(\Gamma=\gamma+\log(2\pi)\). For \(C_P\) sum the diagonal
+terms
+\[
+ \frac{w^2}{2}\{F(h)-F(l)-F(h-l)-(h-l)\Gamma\}
+\]
+and, for each further interval \((u,v,j)\) with \(u\ge h\),
+add \(-wj(F(v-l)-F(u-l)-F(v-h)+F(u-h))/2\).
+For \(D_+\) add over all ordered pairs
+\(wj(F(h+v)-F(h+u)-F(l+v)+F(l+u))/4\).
+These are the integrated kernels since \(F''(x)=1/x\), taking
+the upper reflection sign throughout. The scalar term sums
+\(wj|[l,h]\cap[u/q,v/q]|\log p\) over ordered pairs and
+prime powers \(q=p^i>1\). Only \(2,3,4\) occur, with coefficients
+\(29/36,2/9,1/36\), respectively. Putting
+\(2R\Phi=\mathcal A+C^0\) gives
+\begin{align*}
+ 368\Phi={}&100\log2+626\log3-160\log5-88\log11\\
+            &+34\log17-38\log19-164\Gamma .
+\end{align*}
+Section \ref{global} verifies \(\Phi<-.33454\). Combining
+\eqref{gain} and \eqref{stable} explicitly,
+\[
+ R\sum n_vg_v\log p\le\sum n_v(D_v-w_vS_v)\log p
+ \le Rh(P)+\tfrac12(\mathcal A+C^0)=R\bigl(h(P)+\Phi\bigr).
+\]
+The margin here is deliberately thin. Numerically
+\(\Phi=-.3345475\ldots\), so the fee estimate \(\Phi<-.33454\) holds
+with a margin of only about \(7.5\cdot10^{-6}\). It is therefore
+certified in exact rational arithmetic with directed rounding of every
+logarithm and of \(\Gamma\) (Section \ref{global}), never by floating
+point evaluation.
+
+There remains an overweight rational mark. Here rational means
+defined over \(\Q\), so its line has a primitive integer row.
+For a comaximal integral pair over \(K\), the B\'ezout reduction
+of Section \ref{arithmetic} gives a common unit times that row,
+with identical height. Indeed an integer B\'ezout relation remains
+valid over \(\OO\). The mark has mass \(R\) because it is
+distinct from every weighted flag. Overweight means
+\(2R>R+W\), hence \(W<R\), so
+the gain sum is at most \(B_*/2<1.302\). Let \(h_0\) be ordinary
+logarithmic sup height. Orthogonality at infinity and
+\(e(U)\le1/2\) at three imply \(h_0(U)\le h(P)+(\log3)/4\).
+On \(Y\) we have \(H\le6h_0(U)+\log2\) by adjoining the sum.
+On \(X\) use \(T_0=(U^3-\ii)/(U^3+\ii)\) to get
+\(H\le12h_0(U)+5\log2\). Explicitly, the linear fractional
+map from \(U^3\) to \(T_0\) adds at most \(\log2\), the fourth
+power multiplies height by four, and adjoining \(B+C\) adds
+at most \(\log2\) once. All finite sup norms satisfy the
+ultrametric inequality without a constant. No step approximates
+a quotient by an algebraic integer. Both stated thresholds ensure
+\(h(P)-.33454>1.302\). This completes the rational case without
+an irreducibility condition on either fibre.
+\end{proof}
+
+\section{Local coefficients and pivot estimates}\label{layers}
+We specify the part of the local setup of [E] needed to compute
+\(D_v\). Write \(\Ainf=W(\OO_{\C_p^\flat})\) for the Witt vectors
+of the tilt valuation ring. A bracket \(\br x\) is the Teichm\"uller
+representative of a compatible tower of \(p\)-power roots. Use
+evaluation \(\vartheta\), Frobenius \(\varphi\) and
+\(\xi=p-\br p\). In this setup evaluation maps onto \(\OO_{\C_p}\)
+with kernel \(\xi\Ainf\), Frobenius is bijective and
+\(\vartheta\varphi^i\br x=x^{p^i}\). A quotient of brackets is
+integral when the numerator has at least the denominator valuation,
+by division of the root systems. We use these coefficient-ring
+properties in the definition of the input.
+
+Modulo \(\xi^2\) after inverting \(p\), the algebraic lift of
+\(s\) is \(\br s+\xi\partial s\), reading the second coefficient
+by evaluation. Separability gives uniqueness by linear correction.
+Compatible products obey the product rule. A change of brackets
+changes \(\dl x=(\partial x)/x\) by an integral quantity since
+the bracket ratio is a unit evaluating to one. In particular
+\(\partial p=1\) for the chosen bracket. For a polynomial over
+\(\Z_p\) vanishing on integral arguments, the sum of its formal
+derivatives times their coefficients \(\partial s\) is integral.
+Indeed the value on brackets lies in \(\xi\Ainf\), and the value
+on lifts vanishes modulo \(\xi^2\). In applying a quotient rule
+with a unit denominator an integral error is therefore harmless.
+
+An unramified integer has integral coefficient by its simple
+residue equation. For a tame extension of absolute index \(e_0\)
+we have
+\begin{equation}\label{tame}
+ \nu(\dl x)\ge-1,\qquad
+ \nu(\partial s)\ge\max(-1+1/e_0,\nu(s)-1)
+\end{equation}
+for nonzero \(x\) and integral \(s\). The derivative of the
+Eisenstein polynomial of a uniformizer has valuation \(1-1/e_0\).
+Apply the polynomial rule and expand integers in the uniformizer
+basis over the unramified part. Factoring off a power of the
+uniformizer then gives the logarithmic assertion.
+
+Write \(z=p^i u\), \(1\le u<p\). At fixed \(u\) use one common
+column whose two entries in the flag basis belong to
+\(T\Ainf,T^{-1}\Ainf\), with \(T\) a bracket of valuation
+\(uw_v/2\). Such brackets exist when \(uw_v/2\) is rational. All lower
+bounds proved below are continuous piecewise affine functions of the
+shift, and the pivots at real shifts are defined in \cite{E} as the
+continuous extension from rational shifts (Lemma 2.2 of \cite{E},
+quoted in Appendix \ref{appE}). Hence rational shifts suffice.
+At slot \(i\) apply \(\varphi^i\) to the column, pair with the
+primitive lifted row, read evaluation and, at order two, the
+coefficient of \(\xi\) on the kernel of evaluation. Each pivot
+is the minimum valuation of a nonzero reading under all earlier
+kernel constraints. Sum the pivots at slot \(i\) with factor
+\(p^{-i}\) and integrate against \(\dd u/u^2\) to get \(D_v\).
+We may read lower slots first.
+
+\begin{lemma}[One slot]\label{iso}
+For chart bounds \(\nu(s_0)\ge c_0\ge0\),
+\(\nu(\partial s_0)\ge d_0\), \(d_0\le c_0\), the following
+gain is admissible at type \(j\) and weight \(w\).
+\begin{align*}
+ R\I_j(c_0,d_0,w)&=\int_1^{9/2} I_{a(z)}(wz)\frac{\dd z}{z^2}-w S_j,\\
+ I_1(x)&=\min(x/2,c_0-x/2),\qquad
+ I_2(x)=\min(x,d_0,2c_0-x).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Enlarge the inputs by discarding other slots. This removes kernel
+constraints, so every pivot can only decrease. At the slot of
+frequency \(z\) the Frobenius twist turns the shift \(uw/2\) into
+\(x/2\) with \(x=wz\), since \(\vartheta\varphi^i\br t=t^{p^i}\).
+Write the column as \(y_1=T_{x/2}Y_1\), \(y_2=T_{-x/2}Y_2\) with
+\(Y_1,Y_2\) integral and \(\nu(T_{\pm x/2})=\pm x/2\). Factoring
+out the common bracket \(T_{-x/2}\), of valuation \(-x/2\), leaves
+the row \((\br r,\widehat{s_0})\), \(\nu(r)=x\), on integral
+coordinates \((Y_1,Y_2)\). Write \(c'=\nu(s_0)\ge c_0\) and
+\(d'=\nu(\partial s_0)\ge d_0\), and recall
+\(\widehat{s_0}\equiv\br{s_0}+\xi\partial s_0\) modulo \(\xi^2\).
+The slot is read layer by layer as follows. Every pivot is the
+valuation of the displayed reading minimized over the free integral
+variables, and the last column restores the shift \(-x/2\) of that
+layer.
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{llll}
+ \text{layer}&\text{kernel substitution}&\text{reading}&
+   \text{pivot}\ge\\ \midrule
+ 0&\text{none}&rY_{1,*}+s_0Y_{2,*}&\min(x,c')-x/2\\
+ 1,\ x\le c'&Y_1=-\br{s_0/r}Y_2+\xi y&
+   \partial s_0\,Y_{2,*}+ry_*&\min(x,d')-x/2\\
+ 1,\ x>c'&Y_2=-\br{r/s_0}Y_1+\xi y&
+   -\partial s_0(r/s_0)Y_{1,*}+s_0y_*&\min(c',d'+x-c')-x/2
+\end{array}
+\]
+In the second row the bracket quotient is integral because
+\(\nu(s_0)\ge\nu(r)\), and
+\(\br rY_1+\widehat{s_0}Y_2\equiv\xi(\partial s_0Y_2+\br ry)\)
+modulo \(\xi^2\). In the third row
+\(\widehat{s_0}\br{r/s_0}\equiv\br r+\xi\partial s_0\br{r/s_0}\),
+after an integral change of brackets. At order one the pivot is
+\(\min(x/2,c'-x/2)\). At order two the two layers add up to
+\(\min(x,d')\) if \(x\le c'\), and to \(\min(2c'-x,d')\) if
+\(x>c'\). In both cases the sum is \(\min(x,d',2c'-x)\).
+These expressions are nondecreasing in \(c'\) and \(d'\), so we may
+replace \(c',d'\) by \(c_0,d_0\). This gives \(I_1\) and \(I_2\).
+Integration with \(p^{-i}\dd u/u^2=\dd z/z^2\) and the charge
+\(wS_j\) give the first inequality of \eqref{gain}. Since
+\(I_{a(z)}(wz)\le a(z)wz/2\), the integral is at most \(wB_*/2\), and
+\(S_j>0\) gives the second inequality.
+\end{proof}
+
+\subsection{Successive slots at zero weight}
+Use any integral chart \(s_0\), set \(D_0=\partial s_0\),
+\(\ell=\max(0,-\nu(D_0))\), and denote evaluation by a star.
+A word records successive orders. At zero weight an integral
+unimodular change of the two coordinates leaves the lattice fixed.
+
+\begin{lemma}\label{adj}
+For \(12\) the sum at the upper slot before weighting is at least
+\(\min(1,\nu(s_0-s_0^p),1-\ell)\). For \(21\) the upper pivot
+is at least \(\min(1,p\ell)\). At two the weighted total of
+\(22\) is at least \(\min(0,(2-3\ell)/2)\).
+\end{lemma}
+\begin{proof}
+Abbreviate \(s_0\) to \(s\). The first kernel imposes
+\(y_1=-\br s y_2+\xi y\). Put \(Y=\varphi y\),
+\(V=\varphi y_2\), \(a=\br s-\br s^p\),
+\(b=\varphi\xi=b_0+\xi\), \(b_0=\br p-\br p^p\).
+Then \(\nu(b_*)=1\) and the upper reading is
+\(bY+(a+\xi D_0)V\). If \(\alpha=\nu(a_*)\) is finite,
+its first pivot is at least \(\min(1,\alpha)\), and the
+kernel forces \(\nu(V_*)\ge(1-\alpha)_+\). There
+\(bY+aV\in\xi\Ainf\), giving the next lower bound
+\(\min(0,(1-\alpha)_+-\ell)\). For \(a_*=0\) use \(Y_*=0\).
+This proves the assertion for \(12\).
+
+For \(21\) the second lower kernel gives \(y_*=-D_0y_{2,*}\)
+and hence \(\nu(y_{2,*})\ge\ell\). For integral \(X\) subtract
+\(\br{X_*}\) and use \(\nu(b_*)=1\) to see that
+\(\nu((\varphi X)_*)\ge\min(1,p\nu(X_*))\).
+Applying this to \(y_2\) gives the result.
+
+For \(22\) at two the lower sum is at least \(-\ell\).
+If \(\ell\le1/2\), the first upper pivot is at least \(2\ell\)
+and \(D_0V_*\) is integral. Otherwise write
+\(y_2=-\br{1/D_0}y+\xi z\), giving
+\(V=-hY+bZ\), \(h=\br{1/D_0}^2\), \(Z=\varphi z\).
+Since \(b=b_0+\xi\), the upper reading splits as
+\[
+ bY+(a+\xi D_0)V=\bigl(b_0(Y+aZ)-ahY\bigr)+\xi\bigl(Y+aZ+D_0V\bigr).
+\]
+Its evaluation is \(b_*(Y_*+a_*Z_*)-a_*h_*Y_*\), with
+\(\nu(b_*)=1\) and \(\nu(h_*)=2\ell>1\). Hence the first upper pivot
+is at least one, and on its kernel
+\[
+ b_*(Y_*+a_*Z_*)=a_*h_*Y_* .
+\]
+Now \(b_0=\br2(1-\br2)\), and \(h=\br2h'\) where the quotient of
+brackets \(h'=h/\br2\) is integral, since \(\nu(h_*)=2\ell>1=\nu(2)\).
+Thus \(b_0(Y+aZ)-ahY=\br2E'\) with
+\(E'=(1-\br2)(Y+aZ)-ah'Y\). The kernel condition reads \(2E'_*=0\),
+so \(E'_*=0\) and \(E'=\xi c\) with \(c\in\Ainf\). The upper reading
+is therefore \(\xi(\br2c+Y+aZ+D_0V)\), and its second layer is
+\(2c_*+(Y_*+a_*Z_*+D_0V_*)\). Here \(\nu(2c_*)\ge1\). By the kernel
+condition \(\nu(Y_*+a_*Z_*)\ge\nu(h_*)-\nu(b_*)=2\ell-1\), and
+\(D_0V_*=-D_0h_*Y_*+D_0b_*Z_*\) has valuation at least
+\(\min(\ell,1-\ell)\). So the second upper pivot is at least
+\(\min(2\ell-1,1-\ell)\). Adding the lower sum \(-\ell\) and half
+the two upper bounds \(1\) and \(\min(2\ell-1,1-\ell)\) gives
+\(-\ell+\min(2\ell,2-\ell)/2=\min(0,(2-3\ell)/2)\).
+\end{proof}
+
+\begin{proposition}\label{cost}
+If \(\ell\le L\), we may take the negative of the following
+costs as gains. A close chart has \(\nu(s_0)\ge1/2\).
+\[
+\begin{array}{ccll}
+ p&L&\text{chart}&\text{cost}\\ \midrule
+2&\ge1&\text{close}&D_1(L)=(L/2-29/72)/R\\
+2&\ge1&\text{any}&D_0(L)=(L/2-3/8)/R\\
+2&2/3&\text{any}&0\\
+3&1&\text{close}&7/23\\
+3&1/2&\text{close}&5/46\\
+>3&\ge0&\text{any}&L/(2R)
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+At weight zero \eqref{gain} permits any \(g_v\) with
+\(Rg_v\le\min(D_v,0)\). We bound \(D_v\) from below word by word. A base frequency \(u\in[1,p)\)
+has slots \(z=p^iu\) of order \(a(z)\), and the word lists these
+orders for \(i=0,1,2,\ldots\) while they are positive. The mass of a
+word is \(\int\dd u/u^2\) over its base interval, and slot \(i\) has
+weight \(p^{-i}\). The first pivot of the lowest slot is zero, since
+the row is primitive and the lattice is \(\Ainf^2\). The second pivot
+of an order-two lowest slot is at least \(\min(0,\nu(D_0))\ge-\ell\),
+by the reading \(y_*+D_0y_{2,*}\) found in the proof of Lemma
+\ref{adj}. Upper slots are bounded by Lemma \ref{adj}, after
+discarding lower kernels where indicated, which only enlarges the
+inputs. In a close chart \(\nu(s_0-s_0^p)\ge\nu(s_0)\ge1/2\).
+The slot-by-slot table at two, for a close chart, is
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{cccccc}
+ \text{word}&u&\text{mass}&i=1,\ \text{weight }1/2&
+   i=2,\ \text{weight }1/4&\text{weighted total}\ge\\ \midrule
+ 121&[1,9/8)&1/9&\min(\tfrac12,1-\ell)&\min(1,2\ell)&
+   \tfrac12\min(\tfrac12,1-\ell)+\tfrac14\min(1,2\ell)\\
+ 12&[9/8,4/3)&5/36&\min(\tfrac12,1-\ell)&&\tfrac12\min(\tfrac12,1-\ell)\\
+ 22&[4/3,2)&1/4&\text{see Lemma \ref{adj}}&&
+   \min(0,(2-3\ell)/2)
+\end{array}
+\]
+The lowest slot contributes zero to the first two words and is
+included in the total \(\min(0,(2-3\ell)/2)\) for \(22\). The slot
+\(i=1\) entries are the upper sums for the word \(12\) on slots
+\(0,1\). The entry at \(i=2\) for \(121\) is the upper pivot of
+the word \(21\) on slots \(1,2\). Here imposing the first kernel
+only restricts the inputs to the last two slots. For
+\(L\ge1\) and \(\ell\le L\) the rows give at least
+\[
+ \tfrac12\min(\tfrac12,1-\ell)+\tfrac14\min(1,2\ell)\ge\tfrac{1-L}2+\tfrac14,
+ \qquad
+ \tfrac12\min(\tfrac12,1-\ell)\ge\tfrac{1-L}2,
+\]
+and \(\min(0,(2-3\ell)/2)\ge(2-3L)/2\).
+For \(\ell\le1/2\) the middle slot alone supplies \(1/4\) in the
+first. It is essential to use the actual loss in the last slot.
+Multiplying by the masses, the weighted total over the three words is
+at least
+\[
+ \tfrac19\bigl(\tfrac{1-L}2+\tfrac14\bigr)+\tfrac5{36}\cdot\tfrac{1-L}2
+ +\tfrac14\cdot\tfrac{2-3L}2
+ =\tfrac{1-L}8+\tfrac1{36}+\tfrac{2-3L}8
+ =-\bigl(\tfrac L2-\tfrac{29}{72}\bigr).
+\]
+Without closeness only \(\nu(s_0-s_0^2)\ge0\) is known. The slot
+\(i=1\) entries become \(\min(0,1-\ell)\ge1-L\) and the slot \(i=2\)
+entry is only used as \(\ge0\), so the term \(1/36\) is omitted and the
+total is \(-(L/2-3/8)\). For \(L=2/3\) each row is at least zero,
+since \(1-\ell>0\) and \(2-3\ell\ge0\).
+
+At three the slot-by-slot table, again for a close chart, is
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{cccccc}
+ \text{word}&u&\text{mass}&i=0,\ \text{weight }1&
+   i=1,\ \text{weight }1/3&\text{weighted total}\ge\\ \midrule
+ 12&[1,4/3)&1/4&0&\min(\tfrac12,1-\ell)&\tfrac13\min(\tfrac12,1-\ell)\\
+ 21&[4/3,3/2)&1/12&0,\ -\ell&\min(1,3\ell)&
+   -\ell+\tfrac13\min(1,3\ell)\\
+ 2&[3/2,3)&1/3&0,\ -\ell&&-\ell
+\end{array}
+\]
+For the ternary word \(21\), if \(3\ell\le1\) the upper pivot
+\(\min(1,3\ell)/3=\ell\) exactly restores the lower loss and the
+total is zero. If \(3\ell>1\) the total is \(1/3-\ell\). Hence the
+word \(21\) gives \(\min(0,1-3\ell)/3\), and with its mass \(1/12\)
+the contribution \(\min(0,1-3\ell)/36\ge\min(0,1-3L)/36\). Adding the
+other two words gives
+\[
+ \tfrac1{12}\min(\tfrac12,1-L)+\tfrac1{36}\min(0,1-3L)-\tfrac L3
+ =\begin{cases}
+ 0-\tfrac1{18}-\tfrac13=-\tfrac7{18},&L=1,\\[2pt]
+ \tfrac1{24}-\tfrac1{72}-\tfrac16=-\tfrac5{36},&L=1/2.
+ \end{cases}
+\]
+For larger primes the words are \(1,2,1\) on \([1,4/3)\),
+\([4/3,4)\), \([4,9/2)\), and only the double interval, of mass
+\(1/2\), costs at most \(L\). Divide by \(R=23/18\) in each case.
+This gives \(7/23\), \(5/46\), \(D_1(L)\), \(D_0(L)\) and \(L/(2R)\).
+\end{proof}
+
+\section{Calibration across orders}\label{calibration}
+When \(4/3\le d_0/w\le(2c_0-d_0)/w\le4\),
+the outer intervals in Lemma \ref{iso} contribute
+\(w\log(4/3)/2\) and \(c_0/36-w\log(9/8)/2\).
+Integrating the three middle pieces gives
+\begin{equation}\label{integral}
+ R\I_j=w(\tfrac12\log X_0-S_j)+2w-17c_0/36,\qquad
+ X_0=\frac{d_0^2(2c_0-d_0)^2}{24w^4}.
+\end{equation}
+The derivative of the right side in \(w\) is \(\tfrac12\log X_0-S_j\).
+The rational tests use \(P=10^8\). For sixth column \(g\), the
+last column certifies the strict interval
+\[
+ m_* < 10^{16}(\I_j-g/P)<m_*+1 .
+\]
+\[
+\begin{array}{rrcrrrr}
+ c_0&d_0&j&1000w&\lfloor P\log X_0\rfloor&P\I_j>&m_*\\ \midrule
+ 1&1&0&436&14239831&31262342&39504977\\
+ 1&1&1&331&124449378&14878602&29518394\\
+ 3&2&0&1233&14302835&82082528&108988088\\
+ 3&2&1&1000&98082925&35414709&123069362\\
+ 5&4&0&2135&14418724&149420226&171819698\\
+ 5&4&1&1622&124341400&69156625&128599184\\
+ 6&5&0&2578&14458667&181849129&274215337\\
+ 6&5&1&1959&124290573&84921635&184341043\\
+ 7&6&0&3020&14332086&213938527&243958935\\
+ 7&6&1&2294&124316011&100428661&170595545\\
+ 8&7&0&3460&14314126&245818291&969583446\\
+ 8&7&1&2628&124332321&115776409&299026930\\
+ 7/2&5/2&0&1462&14346098&99465213&109475048\\
+ 9/2&7/2&1&1453&124244675&61121364&146215639\\
+ 2&1&0&750&16989903&44200000&4300653845292\\
+ 2&1&1&750&16989903&12001123&115362796\\ \midrule
+ 5/2&1&0&1000&&45500000&8487828315462\\
+ 5/2&1&1&500&&19000000&5538694537921
+\end{array}
+\]
+For the last two rows the double interval uses respectively
+\(1\) and \(\min(z/2,1)\). The values of \(R\I_j\) are
+\[
+ \tfrac12\log(4/3)+\tfrac12+5/72-\tfrac12\log(9/8)-S_0,
+ \qquad \tfrac34\log(3/2)+\tfrac14-S_1/2 .
+\]
+Verification of all these strict inequalities is described
+in Section \ref{global}. For the last column the rational verifier
+uses 25 terms of the same logarithmic series, bounding the tail
+starting at power 51 and integrating each affine piece separately.
+
+Set \(T=.11535\) in the estimates below, and define
+\begin{equation}\label{rate}
+ d_k=P^{-1}\begin{cases}
+ 3030790& k=5,\\2517312& k=6,\\2153207& k=7,\\1881325& k\ge8,
+ \end{cases}
+ \qquad G_k=T-d_k/k,\qquad r=12/n .
+\end{equation}
+\begin{lemma}\label{propagate}
+On a quarter of the marks of each type, raising both depth bounds
+by \(u\ge0\) permits an additional mean gain at least \(uT\).
+At depths \((m,m-1)\), \(m\ge k\), two such quarters give at
+least \(mG_k\). On two halves the conclusions double.
+\end{lemma}
+\begin{proof}
+A minimum of linear functions is superadditive in the depths and
+the weight together. Add \(u\) times the first two tests, including
+their weights. Their lower bounds sum to more than \(4T\).
+At \(j=\min(k,8)\) the pair with depths \((j,j-1)\) has sum at
+least \(4(jT-d_k)\). Increasing the depths gives \(mT-d_k\ge mG_k\).
+For other starting tests a zero weight in this argument means
+Lemma \ref{iso} with gain \(-(-d_0)_+/(2R)\), so the addition
+always uses isolated slots.
+\end{proof}
+
+\paragraph{Margins.}
+Several constants are tuned close to their limits, which is why every
+tabulated gain is checked by rational interval arithmetic.
+The margins of the eighteen calibration rows, measured as \(\I_j\)
+minus the tabulated lower bound, split into two groups. The fifteen
+tuned rows, namely all rows except \((2,1,0)\), \((5/2,1,0)\) and
+\((5/2,1,1)\), hold with margins between \(0.29\) and \(9.70\) units
+of \(10^{-8}\). The extremes in those units are approximately
+\(0.2951839440\) at \((1,1,1)\) and \(9.6958344678\) at \((8,7,0)\).
+The other three rows use \(.442,.455,.19\), respectively.
+Their margins in ordinary units are approximately
+\(0.000430065385,\ 0.000848782832,\ 0.000553869454\).
+The fee estimate \(\Phi<-.33454\) has margin about
+\(7.48554\cdot10^{-6}\). The dyadic bound in
+Proposition \ref{dyadic} uses \(2(T+d_5-d_6)=.24096956<.241\).
+The numerical tests of this section have rational certificates.
+The decimals describing their margins are for comparison.
+
+\section{The local budget}\label{local}
+For a fixed place of the splitting field write
+\[
+ \lambda_v=rG_k\nu(A)-\av{g_v+\delta_v}.
+\]
+At most one of \(A,B,C\) is divisible, and its valuation \(m\)
+is at least \(k/e\), where \(e\) is the absolute ramification
+index in \(K\). Put \(m=0\) when all are units locally.
+Write \(U_0\) for the integral choice of \(U,1/U\).
+Away from three the matrix of \(L\) is unramified with unit
+determinant. Division by a unit coordinate transports a nonpositive
+lower bound on \(\nu(\partial U_0)\) to a chart.
+
+\subsection{Primes greater than three}
+\begin{proposition}\label{odd}
+At \(p>3\) we can take \(\lambda_v\le0\) except at
+\(p\mid D\) (here \(p=5,7,13\)), where \(9/46\) suffices on either fibre.
+\end{proposition}
+\begin{proof}
+All extractions are tame here. With three local units the
+extractions are unramified over the base, since on \(X\)
+also \(1-T_0^4=A/C\) is a unit. Equation \eqref{tame}
+and Proposition \ref{cost} charge zero or \(1/(4R)=9/46\).
+If \(B\) or \(C\) is divisible on \(X\), take \(V=T_0\) or
+\(1/T_0\) of depth \(m/4\). Then
+\(U^3=\pm\ii(1+V)/(1-V)\) is a unit, and the loss on
+the coefficient is at most \((1-m/4)_+\).
+On \(Y\) use \((1-m/6)_+\). These give the same allowances.
+
+Suppose \(A\) is divisible. On \(X\) the four roots are at depth
+\(m\) from \(1,-1,-\ii,\ii\), respectively. Over the first
+two, \(U_0\) has depth \(m/3\), costing at most
+\((1-m/3)_+/(2R)\) before averaging. Over the last two the
+cubic right sides are at depth \(m\) from \(1,-1\), respectively,
+so one quarter of each flag type has depths \((m,m-1)\).
+On \(Y\) all roots have depth \(m\) from the respective flags.
+Lemma \ref{propagate} pays the target when \(e=1\).
+When \(e=2\) on \(X\), start at \(m=2\) with the \((2,1)\)
+tests and increment to \(m\ge5/2\). The loss is at most
+\[
+ 2T-(.442+.12001123)/4+1/(24R)<9/46 .
+\]
+On \(Y\) start at three to get
+\(6T-(.82082528+.35414709)/2<9/46\).
+\end{proof}
+
+\subsection{The ternary prime}
+\begin{proposition}\label{ternary}
+At three take \(\lambda_v\le L_3\) with \(L_3=7/23\) for
+\(3\mid d\) and \(5/46\) otherwise.
+\end{proposition}
+\begin{proof}
+Here the base has tame index two when \(3\mid D\) and index one otherwise. When \(U_0\) does not reduce to one, divide the
+second coordinate by the first and subtract one. This chart
+is close since both cubic roots of unity reduce to one.
+The derivative in \(U_0\) is \(\pm\rho/(1-U_0)^2\), and the
+two roots of unity have coefficient valuations at least \(-1/2\).
+Thus the chart coefficient has valuation at least
+\(\min(-1/2,1/2+\nu(\partial U_0))\).
+Proposition \ref{cost} requires only
+\(\nu(\partial U_0)\ge-3/2\) for the ramified base or \(-1\)
+otherwise.
+
+For three local units on \(X\), the cubic right side cannot
+reduce to one since that would require \(T_0\equiv-\ii\).
+The fourth root is unramified over the base. On \(Y\) the
+exclusion follows from \(A/C\) being a unit. Differentiating
+a cubic or sixth power at a unit loses at most one beyond the
+base loss. If \(B\) or \(C\) is divisible on \(X\), the cubic
+right side reduces to \(\pm\ii\). With \(V\) as above use
+\(\nu(\partial V)\ge m/4-1\), where \(m\ge5/2\) or \(5\),
+respectively. On \(Y\), logarithmic differentiation gives
+\(\nu(\partial U_0)\ge m/6-2\), where \(m\ge3\) or \(6\).
+All these bounds suffice.
+
+Let \(A\) be divisible. On the half of \(X\) over
+\(T_0\equiv\pm1\), the cube of \(U_0\) has depth \(m\)
+in a tame field. Thus \(\nu(\partial U_0)\ge m/3-2\),
+again sufficient. On the two remaining quarters and both halves
+of \(Y\) we have \((\eta U)^3=1+q_1\), \(\eta=(-1)^j\),
+\(\nu(q_1)=m\), with right side in a tame field. On \(Y\)
+this follows by lifting the two simple square roots of \(1-A/C\).
+The substitution \(x=(\eta U-1)/\rho\) gives
+\[
+ x^3-\rho x^2-x=q_1/\rho^3 .
+\]
+Indeed \((1+\rho x)^3=1+3\rho x+3\rho^2x^2+\rho^3x^3\), and
+\(3=-\rho^2\) turns this into \(1+\rho^3(x^3-\rho x^2-x)\).
+Modulo \(\rho\) the left side is \(x(x-1)(x+1)\), with three simple
+roots in \(\F_3\), and \(\nu(q_1/\rho^3)=m-3/2>0\) since
+\(\nu(\rho)=1/2\) and \(m\ge5/2\). Lift the simple root reducing to
+zero by Hensel's lemma. As the derivative there is \(-1\), a unit,
+the lifted root has depth exactly \(\nu(x)=\nu(q_1/\rho^3)=m-3/2\),
+and it lies in the tame field generated by \(\rho\) and \(q_1\).
+The roots reducing to \(\pm1\) correspond to the rotations
+\(\omega^{\pm1}\eta U\) of the same cube root, so rotating by the cube
+roots of unity accounts for the other roots in the same tame
+extension. Now \(\eta U-1=\rho x\) has valuation
+\(1/2+(m-3/2)=m-1\). Choose the flag parameter \(\tau\) with
+\(\tau^3=\eta=(-1)^j\) and \(\tau\equiv U\), so that
+\(\nu(U-\tau)=m-1\) for each of the three rotated roots. The
+ingredients of \eqref{contact} are
+\[
+ \nu(U-\tau)=m-1,\quad \min(0,\nu(U))=0,\quad \nu(\rho)=\tfrac12,\quad
+ e(U)=e(\tau)=\tfrac{1-j}2 ,
+\]
+since \(1-U\) has valuation at least \(1/2\) when \(\eta=1\) and is a
+unit when \(\eta=-1\). Hence the contact is
+\(c_0=m-1+1/2-(1-j)=m-3/2+j\). The chart is \(U-\tau=\eta\omega^i\rho
+x\) up to unit factors from the tame field, so \eqref{tame} gives
+\(\nu(\dl s_0)\ge-1\) and \(d_0=c_0-1\). In summary
+\[
+ c_0=m-3/2+j,\qquad d_0=c_0-1,\qquad e(U)=(1-j)/2 .
+\]
+At index two start at \(m=5/2\) with \((1,0)\) at weight zero
+and \((2,1)\) at weight \(.750\) for type one. At index one
+start at five with the tests at \(7/2,9/2\). Increment by
+Lemma \ref{propagate}. For \(J=(.99465213+.61121364)/4\)
+the resulting upper bounds are
+\[
+\begin{array}{c|cc}
+ &X&Y\\ \midrule
+ e=2&5T/2+7/46-1/8-.12001123/4&5T-1/4-.12001123/2\\
+ e=1&5T+5/92-1/8-J&10T-1/4-2J .
+\end{array}
+\]
+Here \(1/8\) and \(1/4\) come from the mean correction.
+For example the type-zero quarter of \(X\) has \(e(U)=1/2\),
+and its two other quarters over \(T_0\equiv\pm1\) can each
+cost the full chart allowance. The latter charges together give
+\(7/46\) or \(5/92\) in the first column.
+All four entries are below their respective allowances.
+\end{proof}
+
+\subsection{The dyadic prime}
+For integral \(x\) and nonzero \(y\) in the base or an unramified
+extension use \(\nu(\partial x)\ge-J\), \(\nu(\dl y)\ge-L\),
+where
+\[
+\begin{array}{c|rrr}
+ &2\nmid d &d=20,52 &d=24,40\\ \midrule
+ J&0&1&3/2\\
+ L&1&3/2&2
+\end{array}
+\]
+For \(d=24,40\), the uniformizer \(\pi=\sqrt{-m_0}\),
+\(m_0=d/4\), has Eisenstein polynomial \(X^2+m_0\).
+For \(d=20,52\) take \(\pi=\sqrt{-m_0}-1\) and
+\(X^2+2X+1+m_0\), again Eisenstein. The respective derivative
+valuations are \(3/2\) and one, giving the integral losses by
+the polynomial rule and the power basis over the unramified part.
+Removing a power of \(\pi\) gives \(L=J+1/2\). For integral
+valuation one can instead remove a power of two and use
+\(\max(1,J)\). Independently \(\nu(\partial\ii)\ge-1\).
+
+\paragraph{Logarithmic factoring in \(\Ainf\).}
+The dyadic depths below are read off by factoring brackets out of
+algebraic lifts. For nonzero \(z\) in the base or an unramified
+extension, the lift satisfies
+\[
+ \widehat z\equiv\br z+\xi\partial z
+ =\br z\bigl(1+\xi\br z^{-1}\partial z\bigr)\pmod{\xi^2},
+\]
+so after factoring out the bracket \(\br z\) the coefficient of
+\(\xi\) evaluates to \(\dl z\), of valuation at least \(-L\). For a
+product \(s\) of such factors and of integral units, the product rule
+gives \(\dl s\) as the sum of the logarithmic derivatives of the
+factors up to integral terms. Hence \(\nu(\dl s)\ge-L\) whenever each
+factor satisfies this bound, and a chart \(s_0\) of exact valuation
+\(c_0\) obtained in this way has
+\(\nu(\partial s_0)=c_0+\nu(\dl s_0)\ge c_0-L\). This is the meaning
+of factoring logarithmically below. It gives \(d_0=c_0-L\).
+
+\begin{proposition}\label{dyadic}
+The bounds on \(\lambda_v\) at two are
+\[
+\begin{array}{c|rrr}
+ L_2&2\nmid d&d=20,52&d=24,40\\ \midrule
+ X&7/92&77/184&113/184\\
+ Y&.241&45/92&6T
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+\emph{The fibre \(X\) when \(A\) is a unit.}
+With the integral choice \(V\) of \(T_0,1/T_0\), both
+\(1\pm V\) are units, even if \(m=0\) since \(T_0^4\)
+does not then reduce to one. Thus \(b_2=0\).
+Here \(V^4=y\) with \(y\in\{-B/C,-C/B\}\) integral of valuation
+\(m\). For logarithmic loss \(L'\) on \(y\) we have
+\(\nu(\partial y)=m+\nu(\dl y)\ge m-L'\). Choose the bracket of \(y\) as the fourth power of the
+bracket of \(V\). Then \(\partial y=4V^3\partial V\) exactly
+with these choices. With
+\(\nu(4)=2\) and \(\nu(V^3)=3m/4\) this gives
+\[
+ \nu(\partial V)\ge m-L'-2-3m/4=m/4-2-L' .
+\]
+Next \(U^3=\pm\ii\,(1+V)/(1-V)\), and the quotient rule gives
+\[
+ \partial(U^3)=\pm\partial\ii\,\frac{1+V}{1-V}
+   \pm\ii\,\frac{2\,\partial V}{(1-V)^2},
+\]
+again up to an integral error. The denominator is a unit, so the
+derivative of the quotient recovers the factor two, and
+\(\nu(\partial(U^3))\ge\min(-1,m/4-1-L')\) by
+\(\nu(\partial\ii)\ge-1\). As \(U\) is a unit and \(\nu(3)=0\),
+\(\partial U=\partial(U^3)/(3U^2)\) obeys the same bound.
+The cubic right side differs from one by valuation at least
+\(1/2\). Indeed \((1+V)/(1-V)=1+2V/(1-V)\) with
+\(\nu(2V/(1-V))\ge1\), and \(\pm\ii=1-(1\mp\ii)\) with
+\(\nu(1\mp\ii)=1/2\). In
+\(U^3-1=(U-1)(U-\omega)(U-\omega^2)\) the differences of distinct
+cube roots of unity are units at two, so exactly one factor \(U-\tau\) has valuation at least \(1/2\). Thus simple
+cubing places \(U\) in a close chart at a cube root of unity, with
+\(\ell\le\max(1,1+L'-m/4)\).
+Use \(D_1(\max(1,1+L'-m/4))\). Take \(L'=J\) at zero and
+\(L'=L\) otherwise. Three local units are impossible over
+\(\F_2\), so in the ramified case \(m\ge5/2\).
+For odd \(D\), either \(m=0\) and \(J=0\) or \(m\ge5\)
+and \(L=1\). Thus the arguments are bounded by \(1,15/8,19/8\)
+in column order, giving the first row.
+
+\emph{The fibre \(X\) when \(\nu(A)=5/2\).}
+This requires a ramified base. Set
+\[
+ T_0^2=1+2z,\quad z^2+z=-A/(4C),\quad
+ W=2/(T_0-1),\quad W^2=D'(1+W),\quad D'=2/z.
+\]
+The two \(z\)'s lie in unramified extensions by simple
+reduction. Their depths \(s'\) are zero and \(1/2\).
+The last quadratic forces
+\[
+ \nu(W)=(1-s')/2,\qquad \nu(2W-D')=1-s',\qquad
+ b_2=(1+s')/2 .
+\]
+Since \(\nu(\partial D')\ge1-s'-L\), the polynomial rule gives
+\[
+ (2W-D')\partial W-(1+W)\partial D'\in\OO_{\C_2},\qquad
+ \nu(\partial W)\ge-L .
+\]
+Here \(1-s'-L<0\), so the integral error survives division by
+\(2W-D'\) within the stated bound. Now \(U^3=-\ii(1+W)\) and
+simple cubing of units preserves this coefficient bound.
+Every mark has \(b_2/3\ge1/6\). The loss is at most
+\(5T/2+D_0(L)-1/6<D_1(1+L-5/8)\).
+
+\emph{The fibre \(X\) when \(m=\nu(A)\ge3\).}
+Construct a fourth root \(t_0=1+2z\) by lifting
+\[
+ z+3z^2+4z^3+2z^4=-A/(8C).
+\]
+The derivative reduces to one. At \(m=3\) the two reduced roots
+avoid zero and one. For \(m>3\) lift zero. Thus in an unramified
+extension \(\nu(z)=m-3\) and \(1+z\) is a unit.
+Over \(T_0=\pm t_0\), \(b_2=1\), \(\nu(U_0)=(m-3)/3\).
+Factoring the cubic right side gives \(\nu(\dl U_0)\ge-L\).
+This half costs at most \(D_0(L)\) per mark in a ramified base,
+and zero otherwise since \(m\ge5\) then gives loss at most \(2/3\).
+
+For \(T_0=\eta\ii t_0\), \(\eta=\pm1\), we have \(b_2=1/2\) and
+\[
+ U^3+\eta=-2z\frac{\ii(1+z)-\eta z}{1+2z(1+z)} .
+\]
+Both entries of the fraction are units, with coefficient loss
+at most \(L\). The factor \(-2z\) has logarithmic loss at most
+\(L\). Choose \(\tau^3=-\eta\) reducing to \(U\).
+The two other factors of
+\(U^3+\eta=(U-\tau)(U-\omega\tau)(U-\omega^2\tau)\) are units with
+loss at most \(L\) by simple cubing, since \(1-\omega\) is a unit at
+two. Hence \(\nu(U-\tau)=\nu(2z)=1+(m-3)=m-2\). The flag chart is
+\(U-\tau\) times an unramified unit divided by a unit linear
+expression in \(U\). At two \(\nu(\rho)=0\) and \(e=0\) in
+\eqref{contact}, so \(c_0=m-2\). Factoring out \(\br{2z}\) as above,
+every factor has logarithmic loss at most \(L\), so \(d_0=m-2-L\).
+The average correction is \(1/4\).
+For unramified base start at five with \((3,2)\), giving
+\(5T-1/4-(.82082528+.35414709)/4<7/92\).
+In the other cases start at three with isolated zero weights
+on both quarters. The bound is
+\[
+ 3T-1/4+D_0(L)/2+(L-1)/(4R).
+\]
+In each case Lemma \ref{propagate} pays for the increments.
+
+\emph{The fibre \(Y\).}
+There is no dyadic correction. When \(A\) is a unit and
+\(m=0\), all three terms are units and \(y=-B/C\) is a unit of the
+base with \(\nu(\partial y)\ge-J\). Differentiating the sixth power
+equation \(U^6=y\) gives
+\[
+ 6U^5\,\partial U=\partial y,\qquad
+ \nu(\partial U)\ge\nu(\partial y)-\nu(6)-5\nu(U)\ge-J-1,
+\]
+up to an integral error, since \(U\) is a unit and \(\nu(6)=1\).
+So loss \(1+J\) suffices.
+For \(m>0\), use compatible power brackets again and write
+\(U_0^6=y\) with \(\nu(y)=m\) and
+\(\nu(\partial y)\ge m-L\). Then
+\(\nu(\partial U_0)\ge m-L-1-5m/6=m/6-1-L\), a coefficient loss
+at most \(1+L-m/6\).
+Use \(D_0\) with arguments \(1,2,5/2\), since \(D_0(2)=45/92\) and
+\(D_0(5/2)=63/92<6T\), again excluding
+three units over \(\F_2\).
+
+For \(m=\nu(A)>0\) we have \(m\ge3\). Write
+\(U^3=\eta(1+2z)\) with \(z+z^2=-A/(4C)\),
+lifting the root reducing to zero of depth \(m-2\).
+For each of the two signs choose the unique \(\tau^3=\eta\)
+with \(\tau\equiv U\) in the residue field. In the factorization
+of \(U^3-\eta=2\eta z\), the two factors away from \(U-\tau\)
+are units. They have logarithmic loss at most \(L\) by the
+polynomial rule for the simple cube, since \(1+2z\) is a unit
+in an unramified extension of the base. Dividing by these factors
+and passing to the flag chart gives two halves with
+\(c_0=m-1,d_0=m-1-L\). In an unramified base \(m\ge k\).
+Calibration at order \(k-1\) gives
+\[
+ 2mG_k-2((m-1)T-d_{k-1})
+ \le2(T+d_{k-1}-d_k)<.241 .
+\]
+For \(d=24,40\) start at \(m=3\). With \(L=2\)
+the depth pair \((2,0)\) at zero weight costs zero on both halves.
+The increment gives mean gain at least \(2(m-3)T\), so the loss
+is at most \(6T\).
+For \(d=20,52\) at \(m=3\), \(z\) has valuation one, so
+\(z=2u\) with \(u\) a unit of an unramified extension of the base.
+Its logarithmic loss is at most one. Unit factors arising from the
+simple cube and the chart also have loss at most one, since
+\(1+2z\) and the flag parameters are units in that extension
+after unramified enlargement. Thus we can use \((2,1)\).
+For \(m\ge7/2\) begin with \((5/2,1)\) at \(7/2\) and increment.
+These exhaust the half-integral grid. The bounds
+\[
+  6T-(.442+.12001123)/2,\qquad 7T-(.455+.190)/2
+\]
+are both below \(45/92\).
+\end{proof}
+
+\section{Strict comparisons and their arithmetic}\label{global}
+\begin{proof}[Proof of Theorem \ref{caps}]
+Put \(U_p=(1+\lfloor P\log p\rfloor)/P\) with \(P=10^8\),
+and put \(P_D=\{p>3:p\text{ prime},\ p\mid D\}\). Define
+\begin{equation}\label{comparison}
+\begin{split}
+ B_D(k)&=F_n-.33454+L_2U_2+(1/4+L_3)U_3+\tfrac9{46}\sum_{p\in P_D}U_p,\\
+ \Cal_d(k)&=\frac{B_D(k)}{r(G_k-1/12)} .
+\end{split}
+\end{equation}
+The sets \(P_D\) in table order are
+\(\{5\},\{5\},\varnothing,\{5\},\{13\},\{5,7\}\).
+Average Proposition \ref{spec} over the marks, use
+Lemma \ref{real} and move the mean corrections to the left.
+At each place the resulting mean gain is \(rG_k\nu(A)-\lambda_v\).
+All choices are trivial at good places away from \(ABC\).
+Propositions \ref{odd}, \ref{ternary} and \ref{dyadic} and
+\eqref{mass} give
+\[
+ rG_k H< H/n+B_D(k).
+\]
+In particular a split prime is charged only once, since its two
+weights are halves. The identity \(1/n=r/12\) gives the result
+above the thresholds.
+
+The denominator is positive from five. For \(k\ge6\) the base
+budget is constant and positive, and the positive debts decrease
+weakly. Thus \(G_k\) increases strictly, and \(\Cal_d(k)\)
+decreases strictly. Its limit at \(G_k=T\) exceeds thirteen
+in each row, and \(\Cal_d(5)\) exceeds both thirty and
+\(\Cal_d(6)\). This covers the small heights.
+
+Here are details for checking the numerical comparisons. Reduce
+logarithms by powers of two to \(1\le x\le2\). Integration of
+the geometric series at \(y=(x-1)/(x+1)\) gives
+\[
+ 0\le \log x-2\sum_{j=0}^{12}\frac{y^{2j+1}}{2j+1}
+ \le\frac{2y^{27}}{27(1-y^2)} .
+\]
+For \(2,3,5,7,11,13,17,19\) the floors at scale \(P\) are
+\[
+\begin{gathered}
+69314718,\ 109861228,\ 160943791,\ 194591014,\\
+239789527,\ 256494935,\ 283321334,\ 294443897 .
+\end{gathered}
+\]
+For \(4/3,9/8,3/2\) they are \(28768207,11778303,40546510\).
+Use lower endpoints for positive log coefficients and upper
+endpoints for negative coefficients when lower bounding a gain.
+The Lean calculation first brackets \(\sqrt3\) at six decimals,
+then brackets the cube roots of the two rational upper arguments
+and the positive cubic roots for those rounded inputs at five
+decimals. The program bisects and checks the adjacent integers at
+each cubic step. For logarithms it rounds each series term down at scale
+\(10^{13}\), allowing thirteen units plus one for the tail.
+Every upper logarithm on this grid is the certified floor plus
+one. For \(F_{12}\), take the floor of
+\(P\log(2.50061\cdot1.98681)\), divide by four with integer
+truncation, add one and divide by \(P\). For \(F_6\) use the
+same rule with \(\log2\) and divisor two. For \(B_*/2\) divide
+the floor for \(27/2\) by \(200000\) with truncation, add one
+and divide by \(1000\). The independent integration in Python cuts the intervals of
+Lemma \ref{iso} at every intersection and uses
+\(a\log(v/u)+b(1/u-1/v)\) for an active numerator \(az+b\)
+on \([u,v]\).
+
+For the spectral constant use
+\(\gamma>\sum_{j=1}^{100}1/j-\log100-1/200\).
+Indeed the corresponding sequence of lower bounds increases to
+\(\gamma\) by the strict trapezoid inequality for \(1/x\).
+Machin's identity follows from the addition law for tangents
+with angles in the first quadrant. Using eight and five terms
+respectively of the alternating series for
+\(16\arctan(1/5)-4\arctan(1/239)\) gives \(\pi>3.1415926\).
+Consequently \(\Gamma>2.41508\), which in Section \ref{spectral}
+yields the asserted strict fee estimate.
+
+Substitution into \eqref{comparison} now gives the grid certificates
+\begin{equation}\label{grid}
+ h-10^{-5}\le\Cal_d(k)<h<b\cdot.69314718,\qquad
+ (b-1)U_2\le\Cal_d(k)
+\end{equation}
+for all 24 entries. The exact rational values are in
+\texttt{verify/results.txt}. Set \(Q_*=460000\),
+\(a=300000P Q_* B_D(k)\),
+\(d'=rQ_*(9605000k-3Pd_k)\).
+Then \(10^5\Cal_d(k)=ak/d'\).
+The program constructs \(10^5 h=\lfloor ak/d'\rfloor+1\)
+and \(b=\lfloor\Cal_d(k)/U_2\rfloor+1\), and checks \eqref{grid}.
+All rounding statements concern this rational comparison.
+
+Finally the least prime ideal norm \(q\) is two in the main
+list and three at 35. A nonunit has absolute norm at least \(q^k\),
+so \(2H\ge k\log q\). Put \(l_q=\lfloor P\log q\rfloor/P\).
+We obtain
+\[
+ 2\Cal_d(N+1)<(N+1)l_q,\qquad
+ (j-1)\Cal_d(j)<C\quad(5\le j\le N).
+\]
+These are integer cross-products using the preceding formula.
+Monotonicity excludes every order beyond \(N\), proving the
+reciprocal assertion independently of enumeration.
+The integer \(N\) comes from seven bisections between 8 and
+128. In fact \(N\) passes the test \(Nl_q\le 2\Cal_d(N)\), and
+\(C=1+\lfloor(N-1)\Cal_d(N)\rfloor\) suffices for the entire
+finite list.
+\end{proof}
+
+\section{A second comparison at five}\label{thin}
+The loss that precludes a direct use of the sixth root at five
+can be charged selectively. Put
+\[
+  E_5(W)=\tfrac12\sum_{\ord_\p W=5}5\log\N\p\le\log|W| .
+\]
+Thus \(E_5\) detects prime ideals of \emph{exactly} the critical
+order, even when two such primes are paired by the class condition.
+
+\begin{proposition}\label{small}
+Assume \hyp\ and \(k=5\). For \(H\ge13\) put \(r=2\) and
+use \(Y\). Then
+\begin{align*}
+ 2(G_5-1/12)H
+ &<\tfrac12\log(b^{1/3}+c_1^{1/3})-.33454
+      +L'_2 U_2+(1/4+L_3)U_3\\
+ &\quad+\tfrac9{46}\sum_{p\in P_D}U_p
+      +\tfrac3{230}(E_5(B)+E_5(C)),
+\end{align*}
+where \(b=|B|/M,\ c_1=|C|/M\). Use \(L'_2=5T+9/46\)
+at \(24,40\), \(5T\) at \(15,20,52\), and \(.336\) at \(35\).
+\end{proposition}
+\begin{proof}
+We record the changes to Section \ref{local}.
+For \(p>3\), when \(B\) or \(C\) has order five the new coefficient
+loss \((1-m/6)_+\) is \(1/6\) for \(e=1\) or \(7/12\) for \(e=2\).
+The excess over the allowances zero and \(1/2\) is \(m/30\).
+Its cost is \(m/(60R)=3m/230\) by Proposition \ref{cost}.
+For \(A\) divisible at a ramified prime, start the two halves at
+two and increment to \(m\ge5/2\). The loss is at most
+\(4T-(.442+.12001123)/2<9/46\). The unramified case uses
+the order-five calibration directly.
+
+At three with order five on \(B\) or \(C\), the bound
+\(\nu(\partial U_0)\ge m/6-2\) gives chart losses at most
+\(2/3\) and \(13/12\), respectively, by the chart derivative.
+These exceed the old \(1/2\) and one by \(m/30\).
+Each double slot costs at most the extra \(m/30\) in its lower
+bound, as seen in the ternary word table with the actual loss
+\(\ell\). More explicitly the \(12\) upper sum decreases by at
+most the increment, the \(21\) weighted total has slopes zero
+and minus one, and the isolated double slot has slope minus one.
+Their double-slot mass is \(1/12+1/12+1/3=1/2\).
+This gives the same extra charge. The argument when \(A\) is
+divisible at three already starts at \(m=5/e\).
+
+At two with \(A\) a unit, use \(D_0\) at \(7/6,25/12,31/12\)
+for \(L=1,3/2,2\), respectively, including the case of three
+units when possible. The resulting costs are \(15/92,48/92,66/92\).
+With \(A\) divisible the simple lifting of \(z\) still applies,
+since \(m>2\). At \(e=1\), \(m\ge5\), start at four with
+\((3,2)\) and increment. This costs at most
+\(8T-(.82082528+.35414709)/2<.336\).
+At \(e=2\) start at \(5/2\) with
+\((3/2,3/2-L)\) and zero weights. The cost is at most
+\(5T+(L-3/2)/(2R)\), as claimed. We need no extra charge at
+two. Summing the nonnegative charges over all places above primes
+of exact fifth order gives the displayed \(E_5\) term by the local
+weights of \eqref{mass}. Use the exact archimedean mean for \(Y\).
+\end{proof}
+
+If \(M>2^{42}\) in a main field and the smaller of \(B,C\)
+in modulus is at most \(M^{1/3}\), the sum of the two \(E_5\)'s is
+at most \(4H/3\). The smaller normalized cube root is at most
+\(M^{-2/9}<1/512\). At 35 with \(M>2^{37}\) and a unit, the
+corresponding bounds are \(H\) and \(M^{-1/3}<1/512\).
+In both cases replace the infinite term by
+\(F'=(1+\lfloor P\log(513/512)/2\rfloor)/P=.00097562\).
+Write \(B'\) for the resulting constant budget before the
+\(E_5\) term. In table order, with \(j=4\) in the main list
+and \(j=3\) at 35, the rational comparisons give
+\[
+ H<\frac{B'}{2(G_5-1/12)-j/230}<s_d\,l_2 .
+\]
+For example, the first fraction at 15 is
+\(27327080831577/952720784000\). Every denominator is positive.
+This contradiction proves the small-term exclusion in
+\eqref{remaining}. It also explains why the class condition does
+not by itself settle five. A pair of odd orders can consist of
+two fifth orders, both contributing to the charge.
+
+\section{Exact enumeration}\label{search}
+We prove the finite assertion of Theorem \ref{classes} by exhaustive
+computation. Put \(B_0=2^{2s_d}\) and \(L=\lfloor B_0^{1/5}\rfloor\).
+Every prime ideal in a nonunit term has norm at most \(L\).
+The unit ideal is included with generator one.
+
+\subsection{Generating prime ideals in either class}
+Sieve the rational primes up to \(L\). For each degree-one prime
+\(P\) above \(p\), write \(i=0\) in the principal class and \(i=1\)
+in the other. We store a generator \(g\) of \(P Q^i\), of norm
+\(pq^i\). To obtain all these records in two lattice scans, take
+\(i=0,1\), enumerate \(g=a+b\theta\) of norm \(pq^i\) for any
+sieved \(p\), and when \(i=1\) require \(a+rb\equiv0\bmod q\).
+Use \(b>0\) or \(b=0,a>0\). There is precisely one generator
+of each required ideal up to sign. Conversely, for a retained
+generator \((g)Q^{-i}\) is integral of prime norm and has class
+\([Q]^i\). This bijection includes \(p=q\) and both orientations
+of a split prime. In particular at 15 one stores both \(\theta\)
+and \(2\) above two, each with class bit one.
+
+The scan uses \(db^2\le4qL\) and \(|a|\le\lceil2\sqrt L\rceil\).
+Indeed completing the square in \(b\) gives
+\(a^2\le (1+t/d)\N g\), and \(q(1+t/d)<4\). Check the number of
+records above each \(p\) against the splitting symbol. For inert
+\(p\) with \(p^2\le L\), append the record of generator \(p\),
+norm \(p^2\) and bit zero.
+
+\subsection{Products and independent counts}
+Order the prime ideals by norm, breaking ties in any fixed way.
+A recursion node represents \(I\) by \((n,x,j)\) with
+\(n=\N I,\ (x)=IQ^j,\ j\in\{0,1\}\). Begin at \((1,1,0)\).
+For every later prime record \((u,g,i)\) with \(u^5 n\le B_0\),
+multiply repeatedly by that prime. The one-step update is
+\[
+  (n,x,j)\longmapsto
+  (nu,xg/\delta^{ij},(i+j)\bmod2).
+\]
+Since \(Q^2=(\delta)\), this is an integral division. For
+\(\delta=\theta\) the quotient of \((a,b)\) is
+\((a/c+b,-a/c)\), since \(t=1\). For \(\delta=2\) halve both
+coordinates. The code checks the divisibility. Recurse only after
+exponents \(5,6,\ldots\) within the budget, advancing past this
+prime. The update proves the invariant, and factorization gives
+a unique path to each admissible ideal. Emit only nodes with
+\(j=0\), taking the sign for which \((a,b)>(0,0)\) lexicographically.
+An odd node must still be extended. The resulting signed list,
+after adjoining negatives, is exactly the allowed set of entries.
+
+The independent count groups together the prime ideals over a
+rational prime. At split \(p\), a positive exponent \(e\ge5\)
+in the integer norm has \(2+\max(0,e-9)\) choices, from the two
+one-sided assignments and \(5\le j\le e-5\). Both split primes have
+the same character, so the parity contribution is \(e\) times
+their common bit. At ramified primes use one choice, and at inert
+primes use powers \((p^2)^e,\ e\ge5\), with trivial character.
+In each case exponent zero is also allowed. Expand up to \(B_0\)
+and retain even parity. This gives a multiplicity at every norm.
+
+To check the compiled list, require the prescribed sign, distinct
+coordinate pairs and these exact norm multiplicities. At split \(p\)
+the smaller prime ideal order equals the exponent in
+\(\gcd(a,b)\), since \((p)\) is the product of the two primes.
+Thus also test that outside \(d\) every positive content exponent
+is at least five. This test and the norm multiplicities warrant a
+qualification. If the smaller order is positive and at least five,
+the larger one is large enough too. If it vanishes, the entire
+exponent is on one side. At ramified primes and inert primes the
+norm alone gives the order. Consequently each checked element
+really is full, and distinctness up to sign and the independent
+counts prove completeness. For an explicit false
+positive from norm alone take \(2\theta^2\) at 15. Its norm
+is \(2^6\) and its split orders are one and five.
+
+\subsection{Joining three lists}
+Use the degree-one primes at two and three as mask positions.
+For \(P_{p,r}\), the bit of \(x=(a,b)\) is set exactly when
+\(a+br\equiv0\bmod p\). In a primitive sum the three masks are
+pairwise disjoint. Every bit over two is set somewhere because
+three nonzero residues in \(\F_2\) cannot sum to zero. At 35
+there is no such bit. Enumerate sorted triples of nonempty buckets
+with repetitions satisfying these restrictions. For each triple,
+take as target the mask \(h\) maximizing bucket size times
+\(\prod_{P\in h}(\N P)^5\), breaking ties by mask. This choice
+only affects time. Call the other masks \(i,j\) in increasing
+order of the same score and tie rule.
+
+Every target \(z\) lies in \(P^5\) for each set bit in \(h\).
+For a split prime, lift \(r\) to \(r'\) modulo \(p^5\)
+by trying all lifts. The derivative is a unit. The key is
+\(a+r'b\bmod p^5\). Its kernel is \(P^5\), since the quotient
+has size \(p^5\), and products of five elements of \(P\) vanish
+there. For a ramified prime \(P^5=p^2P\), so use
+\[
+       (a+rb\bmod p^3,\ b\bmod p^2).
+\]
+Concatenate residue keys by mixed radix. The empty key is zero.
+Thus \(x+y+z=0\) requires matching keys of \(x,-y\).
+Use the canonical sign on \(x\) and both signs on \(y,z\).
+This suffices by simultaneous negation, even for equal buckets.
+
+For the remaining lookup use the additive hash
+\[
+  f(a,b)=\mathtt{9e3779b1}_{16}\,a+
+          \mathtt{b5297a4d}_{16}\,b\pmod{2^{32}} .
+\]
+Group by low bits, choosing the target group with index
+\(-f(x)-f(y)\) reduced to these bits. Within that group
+index \(-f(z)\) by a prefix of its high bits. A bit vector
+checks the prefix, and a linked list holds every target in each
+block of 32 prefixes. A zero sum necessarily selects its own
+group, bit and block. Check both coordinate equations on every
+candidate in the block. Collisions can only increase the work.
+Apply the minor test to \(x,y\) on every hit. No conjugation
+quotient or floating point comparison enters this search.
+
+\subsection{Sizes and safety}
+All figures refer to the inclusive bound. The prime column counts
+prime ideals. The next columns count all full ideals and those of
+even parity, including the unit ideal. Pairs count probes after
+key matching, hits count exact sums before the minor test, and
+the last column counts primitive occurrences.
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{r|r|rrrrrr}
+d&s_d&\text{primes}&\text{all}&\text{principal}&\text{pairs}&\text{hits}&\text{primitive}\\ \midrule
+15&42&10826&4801591&2401541&1294273153&39008&0\\
+20&42&10823&3758271&1880200&1218287719&22863&0\\
+24&42&10839&2977433&1490317&2973009556&104416&0\\
+40&42&10818&1461047&732494&3420011062&161552&0\\
+52&42&10775&1023271&513411&1701280760&67700&0\\ \midrule
+35&37&3128&451395&226467&3054532636&104733&0
+\end{array}
+\]
+
+Here \(B_0\le2^{84}\), \(L<2^{17}\).
+Before removing \(\delta\) the element norm is at most \(q^2B_0\)
+by the budget check before each multiplication. Thus all element
+coordinates have magnitude below \(2^{45}\) by \eqref{form}.
+The 64-bit signed sums, negations, divisions and evaluations at
+roots below 243 are safe. Products, norms and minors use signed
+128-bit arithmetic, with intermediate magnitudes below \(2^{98}\).
+The prime scan uses signed 32-bit indices and bounds, with widened
+products for modular powering and the sieve cutoff. Mixed-radix
+keys are below \(6^{10}\), since at most two primes occur over each
+rational prime. The table size is capped by \(2^{27}\) and group
+indices fit in 32 bits. Even 120 mask triples, each with twice the
+square of the largest list size as a probe bound, fit in 64 bits.
+The 32-bit hash and the 64-bit sum of principal norms deliberately
+use unsigned wraparound. The latter is a diagnostic only. This
+completes the finite assertion.
+
+\section{Verification boundary}\label{boundary}
+The proof has three distinct dependencies. The elementary
+number field arguments, uses of ideal theory, local coefficient
+estimates and integrations are mathematical arguments in this
+paper. The analytic input \hyp\ is conditional. The finite
+negative result depends on the exhaustive programs and their
+coverage proof in Section \ref{search}.
+
+The Lean 4.36.0 kernel checks coordinate identities, the equivalence
+between the minor test and a B\'ezout relation, the obstruction to
+principality, products of small ideals, the implication
+\(x\in Q^n\Rightarrow q^n\mid\N x\) and the two-unit exclusion, the deduction of the
+class table from the class map laws and small representatives,
+and parity for arbitrary finite factor lists. It checks integer
+series bounds, the numerical pivot inequalities, strict decrease
+including the unbounded tail, comparison grids and the final
+implications about triples. The model of the class map and
+the existence of the small representatives are hypotheses of
+the class deduction. The kernel does not construct the number
+fields, prove the spectral input, identify series with real logs,
+or execute the large joins. The classification implications take
+the analytic bounds and the finite exclusion as explicit premises.
+
+The integer verifier recomputes the constants, counts and search.
+A separate SymPy and mpmath calculation checks the formulas,
+directed endpoints and small class data with exact arithmetic
+and 80 decimal digits of working precision. Only the rational
+checks are used for directed comparisons. The accompanying
+\texttt{STATEMENT\_CONCORDANCE.md} locates each claim and lists
+the assumptions for its verification.
+\appendix
+\section{Theorems 2.1 and 3.3 and Lemma 2.2 of [E]}\label{appE}
+The reference \cite{E} is an unrefereed external preprint.
+We assume the indicated consequences and give no proof of the
+spectral estimates themselves. We use the edition of 14 December
+2026, whose LaTeX source has SHA-256 digest
+\[
+\texttt{\small 4d673ba425def965b955bb45a11b4313a7dc436b6a56e2169c65fb58eb5eb98e}.
+\]
+This is the first entry in \texttt{verify/foundations.sha256}.
+The statements in \S\ref{appE2} are quoted verbatim, with references
+resolved to their original numbers and equation tags prefixed by E.
+The surrounding definitions are condensed from Section 2.1 of
+\cite{E}. Inside
+\S\ref{appE1} and \S\ref{appE2} the symbols
+\(\theta,s,\eta,\varepsilon,M,A,B,\mathcal H,T\) have the meanings
+of \cite{E}. In \S\ref{appE3}
+the reflection sign of \cite{E} is always written with its arguments
+as \(\eta(u,u')\), while \(\eta\) alone is the excess of \eqref{S}.
+Equation tags E2.1, \ldots\ refer to the numbering of \cite{E}.
+
+\subsection{Data of Section 2.1 of [E]}\label{appE1}
+Let \(E/\Q\) be finite Galois of degree \(e\). For finite places
+\(v\mid p\) put \(n_v=[E_v:\Q_p]/e\), \(\nu_v=-\log|\cdot|_v\),
+\(\nu_v(p)=\log p\). Fix \(L\in\mathrm{SL}_2(\mathbb R)\). For a
+nonzero row \(x\in E^2\)
+\[
+ h(x)=h([x])=\frac1e\sum_{\tau:E\hookrightarrow\C}
+       \log\|\tau(x)L\|_2-\sum_v n_v\min_i\nu_v(x_i).
+\]
+At each \(v\) a flag basis \(\alpha_v,\beta_v\) is the pair of rows
+of a matrix in \(\mathrm{GL}_2(\Z)\). The first row spans the target
+line, which receives a real weight \(w_v\ge0\), nonzero at finitely
+many \(v\). The order profile \(a\) is a nonnegative integer-valued
+step function of compact support in \((0,\infty)\), and where
+\(a(u)>0\) a mark \(P(u)\in\mathbb P^1(E)\) is prescribed by steps.
+With \(dB(u)=du/u\), \(dR(u)=du/u^2\), \(B(f)=\int f\,dB\) and
+\(R(f)=\int f\,dR\), the line \([\alpha_v]\) receives mass
+\(n_vw_v\), and \(a(u)\,dR(u)\) is distributed equally among the
+Galois conjugates of \(P(u)\).
+\begin{quote}
+\emph{The data are stable if the accumulated mass on every line in
+\(\mathbb P^1(E)\) is at most
+\(\tfrac12\bigl(\sum_vn_vw_v+R(a)\bigr)\). Equality is allowed,
+including on a rational line that occurs both as a flag and as a
+mark.}
+\end{quote}
+Fix \(v\mid p\). With \(A=\Ainf\), Frobenius \(\varphi\), evaluation
+\(\theta\), \(\xi=p-\br p\), put \(\theta_s=\theta\varphi^s\),
+\(\xi_s=\varphi^{-s}\xi\), so \(\ker\theta_s=\xi_sA\). For
+\(x\in(\log p)\Q\) let \(T_x\) be a bracket of valuation \(x\). Write
+\(z=p^su\) with \(1\le u<p\). The slots at \(u\) are the \(s\) with
+\(a_s=a(p^su)>0\). For shifts \(\pm uw_v/2\) in \((\log p)\Q\) the
+initial lattice of columns is
+\begin{equation}
+ \alpha_vy\in T_{uw_v/2}A,\qquad \beta_vy\in T_{-uw_v/2}A .
+ \tag{E2.1}
+\end{equation}
+At slot \(s\) a row \(\lambda_s\) for \(P(p^su)\), primitive at
+\(v\), is lifted algebraically to \(H_{s,a_s}=A[1/p]/(\xi_s^{a_s})\).
+Layers \(j=0,\ldots,a_s-1\) are read in increasing order by
+\(y\mapsto\theta_s(\lambda_sy/\xi_s^j)\) on the kernel of all
+earlier readings.
+\begin{quote}
+\emph{The pivot \(m_{s,j}(u)\) is the minimum valuation of a nonzero
+output. Restrict to the kernel of this map before proceeding. For
+each fixed order of readings extend the pivots to real shifts by
+continuity (Lemma 2.2).}
+\end{quote}
+Then
+\begin{equation}
+\begin{split}
+ D_v^0&=\int_{[1,p)}\sum_sp^{-s}\sum_{0\le j<a_s}m_{s,j}(u)\,dR(u),\\
+ C_p^0(a)&=(\log p)\sum_{k\ge1}\int_0^\infty a(z)a(z/p^k)\,dR(z),\\
+ G_v&=D_v^0-\tfrac12C_p^0(a).
+\end{split}
+ \tag{E2.2}
+\end{equation}
+Partition the marked frequencies into intervals \(I\) of constant
+order \(a_I\) and mark \(P_I\), and put \(T_I=\sup I/\inf I\),
+\(\Gamma_0=\gamma+\log(2\pi)\),
+\(\mathcal H(T)=(T\log T-(T-1)\log(T-1))/(T-1)\). Let
+\(\epsilon_{IJ}=1\) if \(P_I=P_J\) and \(-1\) otherwise. The
+reflection sign \(\eta(u,u')\) is \(-1\) if \(P(u')=cP(u)\) for every
+complex conjugation \(c\) on \(E\), and \(+1\) otherwise. Then
+\begin{align}
+ C_P(a)&=\tfrac12\sum_Ia_I^2R(I)\bigl(\mathcal H(T_I)-\Gamma_0\bigr)
+   -\tfrac12\sum_{\{I,J\}}\epsilon_{IJ}a_Ia_J
+   \int_{I\times J}\frac{dB\,dB'}{|u-u'|},\tag{E2.3}\\
+ D_P(a)&=\tfrac14\iint\eta(u,u')\frac{a(u)a(u')}{u+u'}\,dB\,dB' .
+ \tag{E2.4}
+\end{align}
+In reciprocal frequency \(s=1/u\) an interval \(I\) becomes
+\([l,h]\) and \(R(I)\mathcal H(T_I)=F(h)-F(l)-F(h-l)\) with
+\(F(t)=t\log t\).
+
+\subsection{The two theorems and the pivot lemma}\label{appE2}
+\begin{quote}
+\textbf{Theorem 2.1 of \cite{E}} (Absolute spectral height
+inequality). \emph{For any finite Galois \(E/\Q\), any \(L\in\SL_2(\R)\) and stable
+data of flags, weights, orders and marks as above,
+\[
+ \boxed{\displaystyle
+    \sum_v n_v\bigl(G_v-w_v h(\alpha_v)\bigr)
+       \le \int a(u)h(P(u))\,dR(u)
+                +\tfrac12\bigl(C_P(a)+D_P(a)\bigr).}
+\]}
+\end{quote}
+Immediately after the theorem \cite{E} adds
+\emph{One may always use \(+1\) throughout Equation (2.4), since
+\(a\ge0\).}
+\begin{quote}
+\textbf{Lemma 2.2 of \cite{E}} (Pivots).
+\emph{In Equation (2.2) every pivot exists and has a continuous
+extension to real shifts. The sum of the pivots weighted by \(p^{-s}\)
+at \(u\) is independent of their admissible order. The gains are
+well defined and vanish outside finitely many places.}
+
+\emph{The same pivot and order assertions hold at a fixed base frequency
+in any finite rank \(r\). In basis coordinates start with shifts
+\(d_1,\ldots,d_r\), so the input is
+\(\diag(T_{d_i})A^r\) for shifts in the value group. At each of
+finitely many slots \(s\) one may prescribe several rows in
+\(H_{s,b_s}^r\), independent after evaluation, with individual
+positive integer orders at most \(b_s\). Layers of each row must
+be taken in increasing order.}
+\end{quote}
+The proof (paragraph \emph{Real shifts}) shows that each weighted
+pivot is nondecreasing in every shift and \(1\)-Lipschitz in the sup
+norm of the shifts. For Section 3 of \cite{E} put
+\(\mathcal G=\sum_vn_vG_v\),
+\(\mathcal A_P(a)=C_P(a)+D_P(a)\), \(B=B(a)\), \(R=R(a)\),
+\(C^0=\sum_pC^0_p(a)\) and \(M=R(a)+\sum_vn_vw_v\), the total mass.
+For a rational line \(\alpha\), represented by a primitive integral
+row, and \(P=[x]\ne\alpha\),
+\begin{equation}
+ \Delta_\alpha(P)=\sum_vn_v\log\frac{\|x\|_v}{|\det(\alpha,x)|_v}
+ =\sum_vn_v\log\|x\|_v+\frac1e\sum_\tau\log|\det(\alpha,\tau(x))|
+ \le h_L(\alpha)+h_L(P).\tag{E3.5}
+\end{equation}
+\begin{quote}
+\textbf{Theorem 3.3 of \cite{E}} (Unrestricted weights for
+nonrational marks). \emph{Use the data of Section 2.1. If every mark is nonrational,
+then for every choice of the nonnegative, finitely supported
+weights \(w_v\) and every \(L\in\SL_2(\R)\),
+\begin{equation}\tag{E3.8}
+ \mathcal G\le \int a\,h_L(P)\,dR +\tfrac12\mathcal A_P(a)
+        +\sum_v n_v w_v\max\{h_L(\alpha_v),-B/2\}.
+\end{equation}
+More generally, suppose a line \(\alpha\) of mass
+\((M+\varepsilon)/2\), with \(\varepsilon>0\), is distinct from all
+marks. Then \(\alpha\) is rational and, even allowing rational marks,
+\begin{equation}\tag{E3.9}
+ \mathcal G\le\int a\,\Delta_\alpha(P)\,dR
+                 +\tfrac12\mathcal A_P(a)-\tfrac12\varepsilon B .
+\end{equation}}
+\end{quote}
+
+\subsection{Line-by-line derivation of \hyp}\label{appE3}
+Take \(L=L_\infty\), the profile \(a\) of Section \ref{spectral} and
+a constant mark \(P=[x]\).
+\begin{enumerate}
+\item \emph{Units.} Here \(\nu=\nu_v/\log p\). The weight of
+\cite{E} is \(w_v\log p\), the shift \(u(w_v\log p)/2\) is
+\(\log p\) times our shift \(uw_v/2\), and every pivot of \cite{E}
+is \(\log p\) times ours. Hence \(D_v^0=D_v\log p\), the scalar
+\(C_p^0(a)\) is the summand of \(C^0\) at \(p\), and
+\(\sum_{v\mid p}n_v=1\) gives
+\(\mathcal G=\sum_vn_vD_v\log p-\tfrac12C^0\), the left side of
+\eqref{S}. Shifts in \((\log p)\Q\) are our rational shifts.
+\item \emph{Heights.} With \(\nu_v=\nu\log p\) the height of
+\cite{E} at \(L_\infty\) is \(h\) of \eqref{Sdata1}, so
+\(h(\alpha_v)=S_v\). For a constant mark
+\(\int a\,h(P)\,dR=R(a)h(P)=Rh(P)\) with \(R=23/18\), and
+\(B(a)=B_*=\log(27/2)\).
+\item \emph{Masses.} The flag line \([\alpha_v]\) has mass
+\(n_vw_v\log p\), the marks have total mass \(R\), and
+\(M=R+W\). Stability is the condition that no line has mass greater
+than \((R+W)/2\).
+\item \emph{Archimedean forms.} The mark is constant, so
+\(\epsilon_{IJ}=1\) and \(C_P(a)\) is \(C_P\) of \eqref{Sdata3} by
+the reciprocal-frequency identity above. Replacing \(\eta(u,u')\) by
+its upper value \(+1\), as permitted after Theorem 2.1, turns
+\(D_P(a)\) into \(D_+\ge D_P(a)\) after the substitution \(s=1/u\).
+Hence \(\mathcal A_P(a)\le\mathcal A=C_P+D_+\).
+\item \emph{Case (a) of \eqref{S}, stable data.} Theorem 2.1 and
+\(h(\alpha_v)=S_v\le\max(S_v,-\tfrac12B_*)\) give \eqref{S}(a).
+\item \emph{Case (a) of \eqref{S}, \(P\) nonrational.} This is
+(E3.8) with \(B=B_*\), the weight \(w_v\log p\) and
+\(\mathcal A_P(a)\le\mathcal A\).
+\item \emph{Case (b) of \eqref{S}.} A rational line \(\alpha\ne P\)
+of mass \((R+W+\eta)/2\) is a line of mass \((M+\varepsilon)/2\)
+with \(\varepsilon=\eta\), distinct from the mark. Then (E3.9) reads
+\(\mathcal G\le R\Delta_\alpha(P)+\tfrac12\mathcal A_P(a)
+-\tfrac12\eta B_*\), which gives \eqref{S}(b). The local term of
+\(\Delta_\alpha(P)\) is
+\(\nu_v(\det(\alpha,x))-\min_i\nu_v(x_i)\), that is \(\log p\) times
+the summand of \eqref{Sdata1}, and (E3.5) is the bound
+\(\Delta_\alpha(P)\le h(P)+h(\alpha)\).
+\item \emph{Real shifts.} By Lemma 2.2 the pivots at real shifts are
+the continuous extensions from \((\log p)\Q\). The lower bounds of
+Section \ref{layers} are continuous piecewise affine in the shift and
+hold at the dense set of rational shifts, so they hold at all real
+shifts.
+\end{enumerate}
+\clearpage
+\begin{samepage}
+\begin{thebibliography}{Q}
+\bibitem[E]{E} OpenAI.
+\emph{Absolute spectral height inequalities on the projective line}.
+Preprint, 14 December 2026, Theorems 2.1 and 3.3 and Lemma 2.2.
+\link{https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{Manuscript}.
+\bibitem[B]{B} OpenAI.
+\emph{Beal's conjecture and primes of order three}.
+Preprint, 14 December 2026, Sections 3 to 6.
+\link{https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{Manuscript}.
+\bibitem[R]{R} L. Eriksson.
+\emph{Primitive \(4\)-full sums in real quadratic fields}.
+Manuscript, 16 December 2026.
+\bibitem[K]{K} L. Eriksson.
+\emph{Primitive \(k\)-full sums in three Euclidean rings}.
+Manuscript, 16 December 2026.
+\bibitem[Q]{Q} L. Eriksson.
+\emph{Primitive \(k\)-full sums in ten rings of integers}.
+Manuscript, 16 December 2026.
+\bibitem[J]{J} L. Eriksson.
+\emph{Primitive \(k\)-full sums in five real quadratic PIDs beyond
+norm-Euclidean division}. Companion manuscript.
+\end{thebibliography}
+\end{samepage}
+\end{document}

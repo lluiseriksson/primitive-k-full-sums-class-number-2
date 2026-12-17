@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Primitive k-full sums in imaginary quadratic rings of class number two"
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+version: 1.0.0
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/lluiseriksson/primitive-k-full-sums-class-number-2"

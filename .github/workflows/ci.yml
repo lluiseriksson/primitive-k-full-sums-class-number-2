@@ -1,0 +1,126 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean 4.36.0 build and axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify checksums
+        run: sha256sum --strict --check SHA256SUMS
+      - name: Install elan and the pinned toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check Lean version
+        run: lean --version | grep -F 'version 4.36.0,'
+      - name: Forbidden tokens and imports
+        run: |
+          if grep -nE '\b(sorry|admit|axiom|native_decide|unsafe|extern|implemented_by|partial|csimp|grind|Mathlib)\b' *.lean H2/*.lean; then exit 1; fi
+          if grep -h '^import ' *.lean H2/*.lean | grep -Ev '^import (Init|H2(\.[A-Za-z]+)?)$'; then exit 1; fi
+      - name: lake build --wfail
+        run: lake build --wfail
+      - name: Axiom audit against verify/axioms.txt
+        run: |
+          lake env lean Audit.lean > audit.txt
+          diff -u verify/axioms.txt audit.txt
+      - name: Audit covers all 82 theorems with standard axioms only
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          sources = list(Path('H2').glob('*.lean')) + [Path('H2.lean')]
+          names = sorted('H2.' + n for p in sources
+                         for n in re.findall(r'^theorem (\w+)', p.read_text(), re.M))
+          reports = []
+          for line in Path('audit.txt').read_text().splitlines():
+              m = re.fullmatch(r"'([.\w]+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])", line)
+              if not m:
+                  raise SystemExit(f'unparsed audit line: {line}')
+              reports.append(m[1])
+              if m[2] and set(m[2].split(', ')) - {'propext', 'Quot.sound', 'Classical.choice'}:
+                  raise SystemExit(f'nonstandard axiom: {line}')
+          if sorted(reports) != names or len(set(names)) != 82:
+              raise SystemExit('incomplete theorem audit')
+          print(len(reports), 'theorems audited')
+          PY
+      - name: Endpoint report against verify/endpoints.txt
+        run: |
+          lake env lean Report.lean > report.txt
+          diff -u verify/endpoints.txt report.txt
+
+  python:
+    name: Python exact verification and C++20 join
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned dependencies
+        run: python -m pip install pytest==9.2.0 sympy==1.14.0 mpmath==1.3.0
+      - name: Verify checksums
+        run: sha256sum --strict --check SHA256SUMS
+      - name: Zero-float AST check
+        run: |
+          python - <<'PY'
+          import ast, pathlib, sys
+          bad = []
+          for p in sorted(pathlib.Path("verify").glob("*.py")):
+              for n in ast.walk(ast.parse(p.read_text())):
+                  if isinstance(n, ast.Constant) and isinstance(n.value, (float, complex)):
+                      bad.append((str(p), n.lineno, "float literal"))
+                  elif isinstance(n, ast.Div):
+                      bad.append((str(p), getattr(n, "lineno", 0), "true division"))
+                  elif isinstance(n, ast.Call) and getattr(n.func, "id", None) in ("float", "complex", "eval", "exec"):
+                      bad.append((str(p), n.lineno, n.func.id))
+          print("AST violations:", bad)
+          sys.exit(1 if bad else 0)
+          PY
+      - name: Compile the C++20 join with warnings as errors
+        run: g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -ftrapv verify/join.cpp -o /tmp/join
+      - name: pytest (41 tests)
+        run: pytest -W error -p no:cacheprovider -q verify
+      - name: Quotation digest of Appendix A
+        run: python -W error checks/check_quotations.py
+      - name: Fast replay of verify/results.txt and C++ join at 2^34
+        run: python -W error -u checks/ci_fast_replay.py
+      - name: Independent SymPy and mpmath check
+        run: |
+          python -W error checks/check_independent_sympy.py | tee independent.txt
+          tail -1 independent.txt | grep -Fx 'ALL INDEPENDENT CHECKS PASSED'
+
+  full-join:
+    name: Full C++20 join replay at 2^42 (2^37 at D=-35)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify checksums
+        run: sha256sum --strict --check SHA256SUMS
+      - name: Full replay byte-identical to verify/results.txt
+        run: |
+          python -W error -u verify/verify_zero_float.py | tee results.txt
+          diff -u verify/results.txt results.txt

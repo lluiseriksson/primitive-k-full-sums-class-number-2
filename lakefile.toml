@@ -1,0 +1,6 @@
+name = "H2"
+version = "1.0.0"
+defaultTargets = ["H2"]
+
+[[lean_lib]]
+name = "H2"

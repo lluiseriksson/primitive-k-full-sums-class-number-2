@@ -1,0 +1,82 @@
+'H2.lastIncluded' does not depend on any axioms
+'H2.table' does not depend on any axioms
+'H2.row_valid' depends on axioms: [propext, Quot.sound]
+'H2.affine_ratio' depends on axioms: [propext, Quot.sound]
+'H2.tailForm' depends on axioms: [propext, Quot.sound]
+'H2.strict_tail' depends on axioms: [propext, Quot.sound]
+'H2.strict_step' depends on axioms: [propext, Quot.sound]
+'H2.den_pos' depends on axioms: [propext]
+'H2.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.firstOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.finiteRecipTable' does not depend on any axioms
+'H2.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.smallHeight' depends on axioms: [propext, Quot.sound]
+'H2.thinCoverage' does not depend on any axioms
+'H2.normForm' depends on axioms: [propext, Quot.sound]
+'H2.normSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.qTest' depends on axioms: [propext, Quot.sound]
+'H2.qPrime' depends on axioms: [propext, Quot.sound]
+'H2.nonPrincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.minkowskiTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.linClosed' depends on axioms: [propext, Quot.sound]
+'H2.factorOut' depends on axioms: [propext, Quot.sound]
+'H2.pairPrincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.qSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.tailBound' does not depend on any axioms
+'H2.logTable' does not depend on any axioms
+'H2.machin' does not depend on any axioms
+'H2.gammaBound' does not depend on any axioms
+'H2.fee' does not depend on any axioms
+'H2.overweight' does not depend on any axioms
+'H2.archBounds' does not depend on any axioms
+'H2.gainRows' does not depend on any axioms
+'H2.edgeLogs' does not depend on any axioms
+'H2.edgeGains' does not depend on any axioms
+'H2.linearIn' depends on axioms: [propext, Quot.sound]
+'H2.gcdIn' depends on axioms: [propext, Quot.sound]
+'H2.absoluteIn' depends on axioms: [propext, Quot.sound]
+'H2.indexIn' depends on axioms: [propext, Quot.sound]
+'H2.normOfSum' depends on axioms: [propext, Quot.sound]
+'H2.indexDividesNorm' depends on axioms: [propext, Quot.sound]
+'H2.comaximalIff' depends on axioms: [propext, Quot.sound]
+'H2.nonzeroClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.smallCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.orderTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.classNumberTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.parityLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.principalParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.fullCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.increment' does not depend on any axioms
+'H2.starts' does not depend on any axioms
+'H2.propagate' depends on axioms: [propext, Quot.sound]
+'H2.debt_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.word121' depends on axioms: [propext, Quot.sound]
+'H2.word22' depends on axioms: [propext, Quot.sound]
+'H2.closeCosts' does not depend on any axioms
+'H2.ternaryCosts' does not depend on any axioms
+'H2.oddCosts' does not depend on any axioms
+'H2.dyadicTwelve' does not depend on any axioms
+'H2.dyadicSix' does not depend on any axioms
+'H2.lighterDifferent' does not depend on any axioms
+'H2.thinLosses' does not depend on any axioms
+'H2.qIdeal' depends on axioms: [propext, Quot.sound]
+'H2.scalarSub' depends on axioms: [propext, Quot.sound]
+'H2.scalarMul' depends on axioms: [propext, Quot.sound]
+'H2.powerCross' depends on axioms: [propext, Quot.sound]
+'H2.powerNorm' depends on axioms: [propext, Quot.sound]
+'H2.qCross' depends on axioms: [propext, Quot.sound]
+'H2.forcedNorm' depends on axioms: [propext, Quot.sound]
+'H2.productNorm' depends on axioms: [propext, Quot.sound]
+'H2.idealMinors' depends on axioms: [propext, Quot.sound]
+'H2.residueKey' depends on axioms: [propext, Quot.sound]
+'H2.binaryResidue' depends on axioms: [propext, Quot.sound]
+'H2.normStep' depends on axioms: [propext, Quot.sound]
+'H2.cancelQ' depends on axioms: [propext, Quot.sound]
+'H2.lowerOrder' does not depend on any axioms
+'H2.classifiedRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.inertTest' depends on axioms: [propext, Quot.sound]
+'H2.inertPrime' depends on axioms: [propext, Quot.sound]
+'H2.noSignedTwo' depends on axioms: [propext, Quot.sound]
+'H2.twoUnits' depends on axioms: [propext, Classical.choice, Quot.sound]

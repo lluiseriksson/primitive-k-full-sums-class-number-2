@@ -1,0 +1,8 @@
+.lake/
+__pycache__/
+*.pyc
+*.olean
+/audit.txt
+/report.txt
+/independent.txt
+/results.txt
